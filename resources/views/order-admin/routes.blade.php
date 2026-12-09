@@ -148,6 +148,11 @@
                                                     {{ session('success') }}
                                                 </div>
                                                 @endif
+                                                @if (session('error'))
+                                                <div class="alert alert-danger">
+                                                    {{ session('error') }}
+                                                </div>
+                                                @endif
                                                 <div class="form-group">
                                                     <label for="inputText3" class="col-form-label">Route Index</label>
                                                     <input name="index" id="route_index" type="text" class="form-control" placeholder="Route Index" value="{{old('index')}}">

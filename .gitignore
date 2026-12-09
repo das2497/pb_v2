@@ -14,7 +14,7 @@ Homestead.yaml
 auth.json
 npm-debug.log
 yarn-error.log
-vendor.zip
+app.zip
 /.fleet
 /.idea
 /.vscode

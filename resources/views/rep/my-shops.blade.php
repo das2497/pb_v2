@@ -59,15 +59,15 @@
                                                 ->whereDate('created_at', '=', $date)
                                                 ->count();
                                                 @endphp
-                                                @if ($shop->order_time == 'All' && $orders == 2)
+                                                @php $shop_time_count = count(\App\Models\Shops::parseOrderTimes($shop->order_time)); @endphp
+                                                {{-- Green: an order for every order time the shop has a route for; yellow: some of them. --}}
+                                                @if ($shop_time_count > 0 && $orders >= $shop_time_count)
                                                 <tr class="table-success">
-                                                    @elseif($shop->order_time == 'All' && $orders == 1)
+                                                @elseif ($orders > 0)
                                                 <tr class="table-warning">
-                                                    @elseif(($shop->order_time == 'Morning' || $shop->order_time == 'Evening') && $orders == 1)
-                                                <tr class="table-success">
-                                                    @else
+                                                @else
                                                 <tr>
-                                                    @endif
+                                                @endif
                                                     <td>{{ $loop->iteration }}</td>
                                                     <td>{{ $shop->branch_code }}</td>
                                                     <td>{{ $shop->name }}</td>

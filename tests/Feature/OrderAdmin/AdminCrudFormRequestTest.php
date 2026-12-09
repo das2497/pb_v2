@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\OrderAdmin;
 
+use App\Models\OrderTime;
 use App\Models\Product_category;
 use App\Models\Products;
 use App\Models\Rep;
@@ -33,6 +34,17 @@ class AdminCrudFormRequestTest extends TestCase
         $this->actingAs(User::factory()->create(['role' => 'o_admin']));
     }
 
+    /**
+     * The shop form posts one route per order time, keyed by order_time id.
+     */
+    private function morningRouteInput(): array
+    {
+        $morning = OrderTime::where('name', 'Morning')->firstOrFail();
+        $route = Routes::factory()->create(['time' => 'Morning']);
+
+        return [$morning->id => $route->id];
+    }
+
     public function test_store_shop_succeeds_with_valid_data(): void
     {
         $this->actingAsAdmin();
@@ -44,10 +56,8 @@ class AdminCrudFormRequestTest extends TestCase
             'email' => 'shop99@example.com',
             'contact' => '0771234567',
             'price_range' => 'Unit Price',
-            'morning_route' => 'Route A',
-            'evening_route' => 'Route B',
+            'routes' => $this->morningRouteInput(),
             'type' => 'Normal',
-            'order_time' => 'All',
             'password' => 'secret123',
         ])->assertSessionHas('success');
 
@@ -63,9 +73,7 @@ class AdminCrudFormRequestTest extends TestCase
             'branch_code' => $shop->branch_code,
             'email' => 'updated@example.com',
             'price_range' => 'Unit Price',
-            'morning_route' => 'Route A',
-            'evening_route' => 'Route B',
-            'order_time' => 'All',
+            'routes' => $this->morningRouteInput(),
             'type' => 'Normal',
             'name' => 'Ignored (not validated today)',
         ])->assertSessionHas('success');

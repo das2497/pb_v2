@@ -165,7 +165,7 @@
                                                     <td>
                                                         <select form="orderForm{{ $loop->index }}" name="period" class="form-control">
                                                             @php
-                                                            $shop_times = ($order->order_time && $order->order_time !== 'All') ? [$order->order_time] : $order_times->all();
+                                                            $shop_times = in_array($order->order_time, ['All', 'Both'], true) ? $order_times->all() : \App\Models\Shops::parseOrderTimes($order->order_time);
                                                             if (!in_array($order->time_period, $shop_times, true)) { $shop_times[] = $order->time_period; }
                                                             @endphp
                                                             @foreach ($shop_times as $time)

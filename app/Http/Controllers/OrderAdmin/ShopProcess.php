@@ -5,7 +5,9 @@ namespace App\Http\Controllers\OrderAdmin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreShopRequest;
 use App\Http\Requests\UpdateShopRequest;
+use App\Models\OrderTime;
 use App\Models\Routes;
+use App\Models\ShopRoute;
 use App\Models\Shops;
 use App\Models\User;
 use Carbon\Carbon;
@@ -23,9 +25,10 @@ class ShopProcess extends Controller
         $datetime = Carbon::parse($today);
         $date = $datetime->format('Y-m-d');
 
-        $morning_routes = Routes::where('time', '=', 'Morning')->get();
-        $evening_routes = Routes::where('time', '=', 'Evening')->get();
-        $beverage_routes = Routes::where('time', '=', 'Beverage')->get();
+        // One route dropdown per order time, so a newly added order time
+        // gets its own dropdown on the shop form without a code change.
+        $order_times = OrderTime::orderBy('id')->get();
+        $routes_by_time = Routes::all()->groupBy('time');
 
         $shops = null;
 
@@ -42,10 +45,15 @@ class ShopProcess extends Controller
                 ->paginate(10);
         }
 
+        $shop_routes = ShopRoute::whereIn('shop_id', $shops->pluck('id'))
+            ->get()
+            ->groupBy('shop_id')
+            ->map(fn ($rows) => $rows->pluck('route_id', 'order_time_id')->all());
+
         return view('order-admin.add-shop', [
-            'morning_routes' => $morning_routes,
-            'evening_routes' => $evening_routes,
-            'beverage_routes' => $beverage_routes,
+            'order_times' => $order_times,
+            'routes_by_time' => $routes_by_time,
+            'shop_routes' => $shop_routes,
             'shops' => $shops,
             'date' => $date
         ]);
@@ -62,19 +70,19 @@ class ShopProcess extends Controller
             'password' => Hash::make($request->password)
         ]);
 
-        Shops::create([
+        $shop = Shops::create([
             'name' => $request->name,
             'sinhala_name' => $request->name_sinhala,
             'branch_code' => $request->branch_code,
             'email' => $request->email,
             'contact' => $request->contact,
             'price_range' => $request->price_range,
-            'order_time' => $request->order_time,
-            'morning_route' => $request->morning_route,
-            'evening_route' => $request->evening_route,
-            'beverage_route' => $request->beverage_route,
+            'order_time' => '',
             'type' => $request->type,
         ]);
+
+        // Saves the routes and derives order_time from them.
+        $shop->syncRoutes($request->input('routes', []));
 
         return redirect('/order-admin/add-shop')->with('success', 'Successfully Added!');
     }
@@ -87,12 +95,8 @@ class ShopProcess extends Controller
         $shop->branch_code = $request->branch_code;
         $shop->email = $request->email;
         $shop->price_range = $request->price_range;
-        $shop->morning_route = $request->morning_route;
-        $shop->evening_route = $request->evening_route;
-        $shop->beverage_route = $request->beverage_route;
-        $shop->order_time = $request->order_time;
         $shop->type = $request->type;
-        $shop->save();
+        $shop->syncRoutes($request->input('routes', []));
 
         $user = User::where('email', '=', $request->email)->first();
 

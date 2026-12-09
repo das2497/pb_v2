@@ -82,15 +82,15 @@
                                                 ->whereDate('created_at', '=', $date)
                                                 ->count();
                                                 @endphp
-                                                @if ($shop->order_time == 'All' && $orders == 2)
+                                                @php $shop_time_count = count(\App\Models\Shops::parseOrderTimes($shop->order_time)); @endphp
+                                                {{-- Green: an order for every order time the shop has a route for; yellow: some of them. --}}
+                                                @if ($shop_time_count > 0 && $orders >= $shop_time_count)
                                                 <tr class="table-success">
-                                                    @elseif($shop->order_time == 'All' && $orders == 1)
+                                                @elseif ($orders > 0)
                                                 <tr class="table-warning">
-                                                    @elseif(($shop->order_time == 'Morning' || $shop->order_time == 'Evening') && $orders == 1)
-                                                <tr class="table-success">
-                                                    @else
+                                                @else
                                                 <tr>
-                                                    @endif
+                                                @endif
                                                     <td>{{ $loop->iteration }}</td>
                                                     <td>{{ $shop->branch_code }}</td>
                                                     <td>{{ $shop->name }}</td>
@@ -101,7 +101,7 @@
                                                     <td>{{ $shop->morning_route }}</td>
                                                     <td>{{ $shop->evening_route }}</td>
                                                     <td>{{ $shop->beverage_route }}</td>
-                                                    <td>{{ $shop->order_time }}</td>
+                                                    <td>{{ implode(', ', \App\Models\Shops::parseOrderTimes($shop->order_time)) }}</td>
                                                     <td>{{ $shop->type }}</td>
                                                 </tr>
                                                 @endforeach
@@ -170,51 +170,24 @@
                                                 <option value="PB Direct Sale Price">PB Direct Sale Price</option>
                                             </select>
                                         </div>
+                                        {{-- One dropdown per order time; the shop can order for the times it has a route for. --}}
+                                        @foreach ($order_times as $order_time)
                                         <div class="form-group">
-                                            <label for="sp_route">Select Morning Route</label>
-                                            <select class="form-control" id="sp_route" name="morning_route">
-                                                <option value="">Select Morning Route</option>
-                                                @foreach ($morning_routes as $morning_route)
-                                                <option value="{{$morning_route->name}}">{{$morning_route->name}}</option>
+                                            <label for="sp_route_{{ $order_time->id }}">Select {{ $order_time->name }} Route</label>
+                                            <select class="form-control" id="sp_route_{{ $order_time->id }}" name="routes[{{ $order_time->id }}]">
+                                                <option value="">None</option>
+                                                @foreach ($routes_by_time->get($order_time->name, collect()) as $route)
+                                                <option value="{{ $route->id }}" @selected((string) old('routes.' . $order_time->id) === (string) $route->id)>{{ $route->name }}</option>
                                                 @endforeach
-                                                <option value="none">None</option>
                                             </select>
                                         </div>
-                                        <div class="form-group">
-                                            <label for="sp_route">Select Evening Route</label>
-                                            <select class="form-control" id="sp_route" name="evening_route">
-                                                <option value="">Select Evening Route</option>
-                                                @foreach ($evening_routes as $evening_route)
-                                                <option value="{{$evening_route->name}}">{{$evening_route->name}}</option>
-                                                @endforeach
-                                                <option value="none">None</option>
-                                            </select>
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="sp_route">Select Beverage Route</label>
-                                            <select class="form-control" id="sp_route" name="beverage_route">
-                                                <option value="">Select Beverage Route</option>
-                                                @foreach ($beverage_routes as $beverage_route)
-                                                <option value="{{$beverage_route->name}}">{{$beverage_route->name}}</option>
-                                                @endforeach
-                                                <option value="none">None</option>
-                                            </select>
-                                        </div>
+                                        @endforeach
                                         <div class="form-group">
                                             <label for="sp_shop_type">Select Shop Type</label>
                                             <select class="form-control" id="sp_shop_type" name="type">
                                                 <option value="">Select Shop Type</option>
                                                 <option value="Outlet">Outlet</option>
                                                 <option value="Route Rep">Route Rep</option>
-                                            </select>
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="sp_route">Order Time</label>
-                                            <select class="form-control" id="sp_order_time" name="order_time">
-                                                <option value="">Select Order Time</option>
-                                                <option value="Morning">Morning</option>
-                                                <option value="Evening">Evening</option>
-                                                <option value="All">All</option>
                                             </select>
                                         </div>
                                         <div class="form-group">
@@ -277,15 +250,15 @@
                                                 ->whereDate('created_at', '=', $date)
                                                 ->count();
                                                 @endphp
-                                                @if ($shop->order_time == 'All' && $orders == 2)
+                                                @php $shop_time_count = count(\App\Models\Shops::parseOrderTimes($shop->order_time)); @endphp
+                                                {{-- Green: an order for every order time the shop has a route for; yellow: some of them. --}}
+                                                @if ($shop_time_count > 0 && $orders >= $shop_time_count)
                                                 <tr class="table-success">
-                                                    @elseif($shop->order_time == 'All' && $orders == 1)
+                                                @elseif ($orders > 0)
                                                 <tr class="table-warning">
-                                                    @elseif(($shop->order_time == 'Morning' || $shop->order_time == 'Evening') && $orders == 1)
-                                                <tr class="table-success">
-                                                    @else
+                                                @else
                                                 <tr>
-                                                    @endif
+                                                @endif
                                                     <td>{{ $loop->iteration }}</td>
                                                     <td>{{ $shop->branch_code }}</td>
                                                     <td>{{ $shop->name }}</td>
@@ -296,7 +269,7 @@
                                                     <td>{{ $shop->morning_route }}</td>
                                                     <td>{{ $shop->evening_route }}</td>
                                                     <td>{{ $shop->beverage_route }}</td>
-                                                    <td>{{ $shop->order_time }}</td>
+                                                    <td>{{ implode(', ', \App\Models\Shops::parseOrderTimes($shop->order_time)) }}</td>
                                                     <td>{{ $shop->type }}</td>
                                                     <td class="d-inline-flex">
                                                         <!-- Update Button -->
@@ -342,57 +315,18 @@
                                                                             @endif
                                                                         </select>
                                                                     </div>
+                                                                    @php $current_routes = $shop_routes->get($shop->id, []); @endphp
+                                                                    @foreach ($order_times as $order_time)
                                                                     <div class="form-group">
-                                                                        <label for="morning_route">Morning Route</label>
-                                                                        <select class="form-control" id="sp_route" name="morning_route">
-                                                                            <option value="" @selected($shop->morning_route =='' )>Select Morning Route</option>
-                                                                            @foreach ($morning_routes as $morning_route)
-                                                                            <option value="{{$morning_route->name}}" @selected($shop->morning_route == $morning_route->name )>{{$morning_route->name}}</option>
+                                                                        <label for="route_{{ $shop->id }}_{{ $order_time->id }}">{{ $order_time->name }} Route</label>
+                                                                        <select class="form-control" id="route_{{ $shop->id }}_{{ $order_time->id }}" name="routes[{{ $order_time->id }}]">
+                                                                            <option value="">None</option>
+                                                                            @foreach ($routes_by_time->get($order_time->name, collect()) as $route)
+                                                                            <option value="{{ $route->id }}" @selected(($current_routes[$order_time->id] ?? null) == $route->id)>{{ $route->name }}</option>
                                                                             @endforeach
-                                                                            @if (!empty($shop->morning_route) && $shop->morning_route !== 'none' && !$morning_routes->contains('name', $shop->morning_route))
-                                                                            <option value="{{ $shop->morning_route }}" selected>{{ $shop->morning_route }}</option>
-                                                                            @endif
-                                                                            <option value="none" @selected($shop->morning_route == 'none' )>None</option>
                                                                         </select>
                                                                     </div>
-                                                                    <div class="form-group">
-                                                                        <label for="evening_route">Evening Route</label>
-                                                                        <select class="form-control" id="sp_route" name="evening_route">
-                                                                            <option value="" @selected($shop->evening_route == '' )>Select Evening Route</option>
-                                                                            @foreach ($evening_routes as $evening_route)
-                                                                            <option value="{{$evening_route->name}}" @selected($shop->evening_route == $evening_route->name )>{{$evening_route->name}}</option>
-                                                                            @endforeach
-                                                                            @if (!empty($shop->evening_route) && $shop->evening_route !== 'none' && !$evening_routes->contains('name', $shop->evening_route))
-                                                                            <option value="{{ $shop->evening_route }}" selected>{{ $shop->evening_route }}</option>
-                                                                            @endif
-                                                                            <option value="none" @selected($shop->evening_route == 'none' )>None</option>
-                                                                        </select>
-                                                                    </div>
-                                                                    <div class="form-group">
-                                                                        <label for="beverage_route">Beverage Route</label>
-                                                                        <select class="form-control" id="sp_route" name="beverage_route">
-                                                                            <option value="" @selected($shop->beverage_route == '' )>Select Beverage Route</option>
-                                                                            @foreach ($beverage_routes as $beverage_route)
-                                                                            <option value="{{$beverage_route->name}}" @selected($shop->beverage_route == $beverage_route->name )>{{$beverage_route->name}}</option>
-                                                                            @endforeach
-                                                                            @if (!empty($shop->beverage_route) && $shop->beverage_route !== 'none' && !$beverage_routes->contains('name', $shop->beverage_route))
-                                                                            <option value="{{ $shop->beverage_route }}" selected>{{ $shop->beverage_route }}</option>
-                                                                            @endif
-                                                                            <option value="none" @selected($shop->beverage_route == 'none' )>None</option>
-                                                                        </select>
-                                                                    </div>
-                                                                    <div class="form-group">
-                                                                        <label for="order_time">Order Time</label>
-                                                                        <select class="form-control" id="sp_order_time" name="order_time">
-                                                                            <option value="" @selected($shop->order_time == '' )>Select Order Time</option>
-                                                                            <option value="Morning" @selected($shop->order_time == 'Morning' )>Morning</option>
-                                                                            <option value="Evening" @selected($shop->order_time == 'Evening' )>Evening</option>
-                                                                            <option value="All" @selected($shop->order_time == 'All' )>All</option>
-                                                                            @if (!empty($shop->order_time) && !in_array($shop->order_time, ['Morning', 'Evening', 'All'], true))
-                                                                            <option value="{{ $shop->order_time }}" selected>{{ $shop->order_time }}</option>
-                                                                            @endif
-                                                                        </select>
-                                                                    </div>
+                                                                    @endforeach
                                                                     <div class="form-group">
                                                                         <label for="type">Shop Type</label>
                                                                         <select class="form-control" id="sp_shop_type" name="type">
