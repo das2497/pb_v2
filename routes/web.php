@@ -12,6 +12,7 @@ use App\Http\Controllers\OrderAdmin\GoogleSheetController3 as OrderAdminGoogleSh
 use App\Http\Controllers\OrderAdmin\GoogleSheetController4 as OrderAdminGoogleSheetController4;
 use App\Http\Controllers\OrderAdmin\GoogleSheetController5 as OrderAdminGoogleSheetController5;
 use App\Http\Controllers\OrderAdmin\GoogleSheetSettingsController as OrderAdminGoogleSheetSettingsController;
+use App\Http\Controllers\OrderAdmin\GoogleSheetShopReportTime;
 use App\Http\Controllers\OrderAdmin\LogProccess;
 use App\Http\Controllers\OrderAdmin\Pending_orders;
 use App\Http\Controllers\OrderAdmin\Pending_orders_add_item;
@@ -184,6 +185,10 @@ Route::middleware('role:o_admin,admin,view,sales_admin')->group(function () {
     Route::get('/order-admin/shop-report-full-screen-beverage', [ShopReport::class, 'fullScreen_beverage']);
     Route::get('/order-admin/shop-report-back-to-report-beverage', [ShopReport::class, 'back_to_report_beverage']);
 
+    Route::get('/order-admin/shop-report-time/{orderTime}', [ShopReport::class, 'indexTime']);
+    Route::get('/order-admin/shop-report-time/{orderTime}/full-screen', [ShopReport::class, 'fullScreenTime']);
+    Route::get('/order-admin/shop-report-time/{orderTime}/export', [ShopReport::class, 'exportTime']);
+
     Route::get('/order-admin/final-report', [FinalReport::class, 'index']);
     Route::get('/order-admin/final-report-full-screen', [FinalReport::class, 'fullScreen']);
     Route::get('/order-admin/final-report-evening', [FinalReport::class, 'index_evening']);
@@ -199,6 +204,7 @@ Route::middleware('role:o_admin,admin,view,sales_admin')->group(function () {
     Route::get('/order-admin/refresh-morning-shop-report', [OrderAdminGoogleSheetController3::class, 'updateGoogleSheet'])->name('morning-shop-report');
     Route::get('/order-admin/refresh-evening-shop-report', [OrderAdminGoogleSheetController4::class, 'updateGoogleSheet'])->name('evening-shop-report');
     Route::get('/order-admin/refresh-beverage-shop-report', [OrderAdminGoogleSheetController5::class, 'updateGoogleSheet'])->name('beverage-shop-report');
+    Route::get('/order-admin/refresh-shop-report-time/{orderTime}', [GoogleSheetShopReportTime::class, 'updateGoogleSheet'])->name('shop-report-time-sheet');
 
     // Google Sheets setup: credentials + one spreadsheet per report, so the
     // refresh routes above can be configured without editing .env.
@@ -271,6 +277,9 @@ Route::middleware('role:rep')->group(function () {
     Route::get('/rep/shop-report-full-screen-evening', [RepShopReport::class, 'fullScreen_evening']);
     Route::get('/rep/shop-report-back-to-report', [RepShopReport::class, 'back_to_report']);
     Route::get('/rep/shop-report-back-to-report-evening', [RepShopReport::class, 'back_to_report_evening']);
+    Route::get('/rep/shop-report-time/{orderTime}', [RepShopReport::class, 'indexTime']);
+    Route::get('/rep/shop-report-time/{orderTime}/full-screen', [RepShopReport::class, 'fullScreenTime']);
+    Route::get('/rep/shop-report-time/{orderTime}/export', [RepShopReport::class, 'exportTime']);
 
     Route::get('/rep/final-report-morning', [RepFinalReport::class, 'index'])->name('rep.final-report-morning');
     Route::get('/rep/final-report-morning-full-screen', [RepFinalReport::class, 'fullScreen']);

@@ -34,7 +34,10 @@ class GoogleSheetExportService
 
     public function __construct(string $reportType)
     {
-        if (!array_key_exists($reportType, config('services.google_sheets.spreadsheets'))) {
+        // Fixed report types live in config; added order times' shop
+        // reports are only in GoogleSheetSettings::labels().
+        if (!array_key_exists($reportType, config('services.google_sheets.spreadsheets'))
+            && !array_key_exists($reportType, GoogleSheetSettings::labels())) {
             throw new \InvalidArgumentException("Unknown Google Sheet report type: {$reportType}");
         }
 

@@ -36,7 +36,7 @@
                     @if (Auth::user()->role === 'o_admin' && Auth::user()->email === 'adminkusaldilshan@gmail.com')
                         <div class="row mb-2 g-2">
                             <div class="col-12 col-lg-3 d-grid">
-                                <a href="/processing-transfer" id="refresh" class="btn btn-danger mb-2 w-100">Processing to
+                                <a href="/order-admin/processing-transfer" id="refresh" class="btn btn-danger mb-2 w-100">Processing to
                                     Completed</a> <!-- Added w-100 -->
                             </div>
                         </div>
@@ -88,11 +88,13 @@
                                                     class="btn btn-primary mb-2 w-100">Refresh Evening Shop Report</a>
                                                 <!-- Added w-100 -->
                                             </div>
+                                            {{-- One refresh button per order time added in order_times --}}
+                                            @foreach (\App\Services\GoogleSheetSettings::orderTimesWithOwnSheet() as $sheetTime)
                                             <div class="col-12 col-lg-3 d-grid">
-                                                <a href="{{route('beverage-shop-report')}}" id="refresh"
-                                                    class="btn btn-primary mb-2 w-100">Refresh Beverage Shop Report</a>
-                                                <!-- Added w-100 -->
+                                                <a href="{{ route('shop-report-time-sheet', $sheetTime) }}"
+                                                    class="btn btn-primary mb-2 w-100">Refresh {{ $sheetTime->name }} Shop Report</a>
                                             </div>
+                                            @endforeach
                                             <div class="col-12 col-lg-3 d-grid">
                                                 <a href="{{route('order-admin.google-sheets')}}"
                                                     class="btn btn-outline-secondary mb-2 w-100">Google Sheets Setup</a>

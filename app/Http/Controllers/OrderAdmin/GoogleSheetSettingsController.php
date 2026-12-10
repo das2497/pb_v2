@@ -39,7 +39,7 @@ class GoogleSheetSettingsController extends Controller
     {
         $reports = [];
 
-        foreach (GoogleSheetSettings::REPORT_LABELS as $type => $label) {
+        foreach (GoogleSheetSettings::labels() as $type => $label) {
             $reports[] = [
                 'type' => $type,
                 'label' => $label,
@@ -71,7 +71,7 @@ class GoogleSheetSettingsController extends Controller
 
         foreach ($types as $type) {
             $rules["spreadsheets.$type"] = ['nullable', 'string', 'max:255'];
-            $names["spreadsheets.$type"] = GoogleSheetSettings::REPORT_LABELS[$type] . ' spreadsheet';
+            $names["spreadsheets.$type"] = GoogleSheetSettings::label($type) . ' spreadsheet';
         }
 
         $validated = $request->validate($rules, [], $names);
@@ -85,7 +85,7 @@ class GoogleSheetSettingsController extends Controller
             if ($raw !== null && trim($raw) !== '' && $id === null) {
                 return back()
                     ->withInput()
-                    ->with('error', GoogleSheetSettings::REPORT_LABELS[$type] . ': that is not a valid spreadsheet ID or Google Sheets URL.');
+                    ->with('error', GoogleSheetSettings::label($type) . ': that is not a valid spreadsheet ID or Google Sheets URL.');
             }
 
             $previous = GoogleSheetSettings::savedSpreadsheetId($type);
@@ -95,7 +95,7 @@ class GoogleSheetSettingsController extends Controller
                 // falls back to .env again.
                 if ($previous !== null) {
                     Setting::forgetKey(GoogleSheetSettings::settingKey($type));
-                    $changed[] = GoogleSheetSettings::REPORT_LABELS[$type] . ' (cleared)';
+                    $changed[] = GoogleSheetSettings::label($type) . ' (cleared)';
                 }
 
                 continue;
@@ -103,7 +103,7 @@ class GoogleSheetSettingsController extends Controller
 
             if ($previous !== $id) {
                 Setting::put(GoogleSheetSettings::settingKey($type), $id);
-                $changed[] = GoogleSheetSettings::REPORT_LABELS[$type];
+                $changed[] = GoogleSheetSettings::label($type);
             }
         }
 
@@ -174,7 +174,7 @@ class GoogleSheetSettingsController extends Controller
             'report_type' => ['required', 'string', 'in:' . implode(',', GoogleSheetSettings::reportTypes())],
         ]);
 
-        $label = GoogleSheetSettings::REPORT_LABELS[$validated['report_type']];
+        $label = GoogleSheetSettings::label($validated['report_type']);
 
         try {
             $title = (new GoogleSheetExportService($validated['report_type']))->checkAccess();

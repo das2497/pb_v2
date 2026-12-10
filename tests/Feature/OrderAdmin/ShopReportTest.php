@@ -454,4 +454,48 @@ class ShopReportTest extends TestCase
         $export->assertSeeText($lastProduct->item_number);
         $export->assertSeeText('19');
     }
+
+    /**
+     * Any order time an admin adds gets its own shop report: shops come
+     * from shop_routes for that order time, products are limited to that
+     * order time, and every report page links to it.
+     */
+    public function test_added_order_time_gets_its_own_shop_report(): void
+    {
+        $this->actingAsAdmin();
+
+        $lunch = OrderTime::create(['name' => 'Lunch']);
+        $lunchRoute = Routes::factory()->create(['type' => 'Normal', 'time' => 'Lunch']);
+        $lunchShop = Shops::factory()->create();
+        $lunchShop->syncRoutes([$lunch->id => $lunchRoute->id]);
+
+        [, $morningShops] = $this->makeRouteAndShops('Morning', 'Normal', 1);
+        $morningOnlyShop = $morningShops->first();
+
+        $lunchItem = Products::factory()->create(['order_time' => 'Lunch', 'name_english' => 'Rice Packet']);
+        $morningItem = Products::factory()->create(['order_time' => 'Morning', 'name_english' => 'Morning Bun']);
+
+        $this->placeOrder($lunchShop, $lunchItem, 4321, 'Lunch', 'Processing');
+
+        $page = $this->get('/order-admin/shop-report-time/' . $lunch->id);
+        $page->assertOk();
+        $page->assertSeeText('Lunch Shop Report');
+        $page->assertSeeText($lunchRoute->name . ' Total');
+        $page->assertSeeText($lunchShop->branch_code);
+        $page->assertDontSeeText($morningOnlyShop->branch_code);
+        $page->assertSeeText('Rice Packet');
+        $page->assertDontSeeText('Morning Bun');
+        $page->assertSeeText('4321');
+
+        $this->get('/order-admin/shop-report-time/' . $lunch->id . '/full-screen')->assertOk()->assertSeeText('4321');
+        $this->get('/order-admin/shop-report-time/' . $lunch->id . '/export')->assertOk()->assertSeeText('4321');
+
+        $this->get('/order-admin/shop-report')
+            ->assertOk()
+            ->assertSee('/order-admin/shop-report-time/' . $lunch->id, false)
+            ->assertSeeText('Lunch Report');
+
+        $morning = OrderTime::where('name', 'Morning')->first();
+        $this->get('/order-admin/shop-report-time/' . $morning->id)->assertRedirect('/order-admin/shop-report');
+    }
 }

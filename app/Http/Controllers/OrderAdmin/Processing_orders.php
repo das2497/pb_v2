@@ -84,9 +84,12 @@ class Processing_orders extends Controller
         $excistingorder = Orders::where('shop', '=', $request->shop)
             ->where('time_period', '=', $request->period)
             ->whereDate('created_at', $date)
+            // Ignore the order being updated itself, and future Scheduled orders.
+            ->where('unique_id', '!=', $request->order_id)
+            ->where('status', '!=', 'Scheduled')
             ->first();
 
-        if ($excistingorder && $excistingorder->time_period == $request->period && $request->order_cancel == 'on') {
+        if ($request->order_cancel == 'on') {
             $this->orderService->transitionToCancelled($request->order_id);
             Orders::where('unique_id', '=', $request->order_id)->update(['note' => $request->note]);
             return back()->with('success', 'Success!');

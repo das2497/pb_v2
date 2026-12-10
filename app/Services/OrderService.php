@@ -61,6 +61,9 @@ class OrderService
         $alreadyOrderedToday = Orders::whereDate('created_at', Carbon::today())
             ->where('time_period', $period)
             ->where('shop', $shop->branch_code)
+            // A Scheduled order made today is for a future date, not today's
+            // order, so it must not block placing today's real order.
+            ->where('status', '!=', 'Scheduled')
             ->exists();
         if ($alreadyOrderedToday) {
             throw new \RuntimeException('Order already created for this time period in this shop.');
@@ -304,7 +307,15 @@ class OrderService
         return Cart::join('products', 'products.item_number', '=', 'carts.item_number')
             ->where('carts.shop_bc_number', $shop->branch_code)
             ->whereNull('carts.order_number')
-            ->whereNotIn('products.order_time', [$period, 'All'])
+            // products.order_time is comma-separated (e.g. "Morning,Evening"),
+            // so match the period as one entry in the list, not the whole value.
+            ->where(function ($q) use ($period) {
+                $q->where('products.order_time', '!=', 'All')
+                    ->where('products.order_time', '!=', $period)
+                    ->where('products.order_time', 'not like', $period . ',%')
+                    ->where('products.order_time', 'not like', '%,' . $period)
+                    ->where('products.order_time', 'not like', '%,' . $period . ',%');
+            })
             ->pluck('products.name_english');
     }
 }

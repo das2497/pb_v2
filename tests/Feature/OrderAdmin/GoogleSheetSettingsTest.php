@@ -69,6 +69,8 @@ class GoogleSheetSettingsTest extends TestCase
     {
         $configured = array_keys(config('services.google_sheets.spreadsheets'));
 
-        $this->assertSame($configured, GoogleSheetSettings::reportTypes());
+        // The beverage spreadsheet key is still in config but no longer
+        // listed: its fixed refresh button was removed.
+        $this->assertSame(array_values(array_diff($configured, ['beverage_shop_report'])), GoogleSheetSettings::reportTypes());
     }
 }

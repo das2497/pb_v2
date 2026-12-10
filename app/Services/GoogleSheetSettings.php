@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\OrderTime;
 use App\Models\Setting;
 use Throwable;
 
@@ -25,15 +26,57 @@ class GoogleSheetSettings
         GoogleSheetExportService::EVENING_SUMMARY => 'Evening Summary',
         GoogleSheetExportService::MORNING_SHOP_REPORT => 'Morning Shop Report',
         GoogleSheetExportService::EVENING_SHOP_REPORT => 'Evening Shop Report',
-        GoogleSheetExportService::BEVERAGE_SHOP_REPORT => 'Beverage Shop Report',
     ];
 
     public const SPREADSHEET_KEY_PREFIX = 'google_sheets.spreadsheets.';
     public const CREDENTIALS_KEY = 'google_sheets.credentials_path';
 
+    /** Prefix of the report type for an added order time's shop report. */
+    public const ORDER_TIME_SHOP_REPORT_PREFIX = 'shop_report_time_';
+
+    /**
+     * Order times that get no generic shop report sheet: Morning and
+     * Evening have their own fixed report types above, and Beverage's
+     * sheet refresh was removed from the dashboard on purpose.
+     */
+    public const FIXED_SHOP_REPORT_TIMES = ['Morning', 'Evening', 'Beverage'];
+
+    /**
+     * Every report type with its label: the fixed ones above, then one
+     * shop report per order time added in order_times (shop_report_time_{id}).
+     */
+    public static function labels(): array
+    {
+        $labels = self::REPORT_LABELS;
+
+        foreach (self::orderTimesWithOwnSheet() as $orderTime) {
+            $labels[self::orderTimeReportType($orderTime)] = $orderTime->name . ' Shop Report';
+        }
+
+        return $labels;
+    }
+
+    /** Order times that get a shop report sheet of the generic kind. */
+    public static function orderTimesWithOwnSheet()
+    {
+        return OrderTime::orderBy('id')
+            ->whereNotIn('name', self::FIXED_SHOP_REPORT_TIMES)
+            ->get();
+    }
+
+    public static function orderTimeReportType(OrderTime $orderTime): string
+    {
+        return self::ORDER_TIME_SHOP_REPORT_PREFIX . $orderTime->id;
+    }
+
+    public static function label(string $reportType): string
+    {
+        return self::labels()[$reportType] ?? $reportType;
+    }
+
     public static function reportTypes(): array
     {
-        return array_keys(self::REPORT_LABELS);
+        return array_keys(self::labels());
     }
 
     public static function settingKey(string $reportType): string

@@ -103,9 +103,7 @@
                 <div class="ecommerce-widget">
 
                     <div class="row">
-                        <div class="col-12 col-lg-4 d-grid">
-                            <a class="btn btn-outline-primary mb-4" href="/rep/shop-report-evening">Evining Report</a>
-                        </div>
+                        @include('rep.partials.shop-report-nav', ['current' => 'Morning'])
                         <!-- ============================================================== -->
 
                         <!-- ============================================================== -->

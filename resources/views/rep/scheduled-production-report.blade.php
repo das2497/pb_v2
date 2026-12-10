@@ -87,7 +87,7 @@
                                     <div class="col-6 col-lg-3">
                                         <div class="card bg-light p-3 mb-0">
                                             <small class="text-muted">Distinct products</small>
-                                            <strong>{{ $products->count() }}</strong>
+                                            <strong>{{ $products->pluck('item_number')->unique()->count() }}</strong>
                                         </div>
                                     </div>
                                 </div>
@@ -101,9 +101,10 @@
                                                     <th>Item Code</th>
                                                     <th>Product</th>
                                                     <th>Category</th>
-                                                    <th>Total Quantity</th>
-                                                    <th>Shops</th>
-                                                    <th>Scheduled Orders</th>
+                                                    <th>Quantity</th>
+                                                    <th>Shop</th>
+                                                    <th>Order Date</th>
+                                                    <th>Order Time</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -114,12 +115,13 @@
                                                     <td>{{ $product->name_english }}</td>
                                                     <td>{{ $product->category }}</td>
                                                     <td><strong>{{ rtrim(rtrim(number_format($product->total_qty, 2), '0'), '.') }}</strong></td>
-                                                    <td>{{ $product->shop_count }}</td>
-                                                    <td>{{ $product->order_count }}</td>
+                                                    <td>{{ $product->shop_name }}</td>
+                                                    <td>{{ $product->order_date ? \Carbon\Carbon::parse($product->order_date)->format('Y-m-d') : '' }}</td>
+                                                    <td>{{ $product->time_period }}</td>
                                                 </tr>
                                                 @empty
                                                 <tr>
-                                                    <td colspan="7" class="text-center text-muted py-4">No scheduled orders for this date range.</td>
+                                                    <td colspan="8" class="text-center text-muted py-4">No scheduled orders for this date range.</td>
                                                 </tr>
                                                 @endforelse
                                             </tbody>

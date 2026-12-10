@@ -94,10 +94,12 @@ class Pending_orders extends Controller
         $existingOrder = Orders::where('shop', $request->shop)
             ->where('time_period', $request->period)
             ->whereDate('created_at', $date)
+            // Ignore the order being updated itself, and future Scheduled orders.
+            ->where('unique_id', '!=', $request->order_id)
+            ->where('status', '!=', 'Scheduled')
             ->first();
 
-        // If order exists and it's a cancellation
-        if ($existingOrder && $request->order_cancel == 'on') {
+        if ($request->order_cancel == 'on') {
             $this->orderService->transitionToCancelled($request->order_id);
             Orders::where('unique_id', $request->order_id)->update(['note' => $request->note]);
 

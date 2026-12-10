@@ -36,14 +36,15 @@ class ScheduledProductionReport extends Controller
     /**
      * Every product due across Scheduled orders whose order_date falls in
      * [$from, $to] (and whose time_period is in $timePeriods, when given),
-     * summed once per product rather than per order - this is the number
-     * production needs to plan around.
+     * one row per order and product, so each shop's order date / time and
+     * quantity show separately instead of being summed together.
      */
     private function productTotals(string $from, string $to, array $timePeriods)
     {
         $query = DB::table('orders')
             ->join('carts', 'orders.unique_id', '=', 'carts.order_number')
             ->join('products', 'products.item_number', '=', 'carts.item_number')
+            ->leftJoin('shops', 'orders.shop', '=', 'shops.branch_code')
             ->where('orders.status', 'Scheduled')
             ->whereBetween('orders.order_date', [$from, $to]);
 
@@ -53,17 +54,31 @@ class ScheduledProductionReport extends Controller
 
         return $query
             ->select(
+                'orders.unique_id',
+                'orders.order_date',
+                'orders.time_period',
+                'orders.shop as branch_code',
+                DB::raw('COALESCE(shops.name, orders.shop) as shop_name'),
                 'carts.item_number',
                 'products.name_english',
                 'products.category',
-                'products.img',
-                DB::raw('SUM(carts.qty) as total_qty'),
-                DB::raw('COUNT(DISTINCT orders.unique_id) as order_count'),
-                DB::raw('COUNT(DISTINCT orders.shop) as shop_count')
+                DB::raw('SUM(carts.qty) as total_qty')
             )
-            ->groupBy('carts.item_number', 'products.name_english', 'products.category', 'products.img')
+            ->groupBy(
+                'orders.unique_id',
+                'orders.order_date',
+                'orders.time_period',
+                'orders.shop',
+                'shops.name',
+                'carts.item_number',
+                'products.name_english',
+                'products.category'
+            )
             ->orderBy('products.category')
             ->orderBy('products.name_english')
+            ->orderBy('orders.order_date')
+            ->orderBy('orders.time_period')
+            ->orderBy('shop_name')
             ->get();
     }
 

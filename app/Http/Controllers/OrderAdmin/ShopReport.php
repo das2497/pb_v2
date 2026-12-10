@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\OrderAdmin;
 
 use App\Http\Controllers\Controller;
+use App\Models\OrderTime;
 use App\Models\Products;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -214,6 +215,83 @@ class ShopReport extends Controller
         $orderMap = $this->buildOrderMap('Beverage', $state, $currentDate);
 
         return [
+            'products' => $products,
+            'header_normal' => $shops['Normal'] ?? collect(),
+            'header_special' => $shops['Special'] ?? collect(),
+            'header_pbd' => $shops['PBD'] ?? collect(),
+            'orderMap' => $orderMap,
+            'currentDate' => $currentDate,
+            'state' => $state,
+        ];
+    }
+
+    /**
+     * Order times that have their own hand-built report page. Every other
+     * order time an admin adds gets the generic report below.
+     */
+    public const DEDICATED_REPORT_URLS = [
+        'Morning' => '/order-admin/shop-report',
+        'Evening' => '/order-admin/shop-report-evening',
+        'Beverage' => '/order-admin/shop-report-beverage',
+    ];
+
+    /**
+     * Report page URL for an order time: its dedicated page when it has
+     * one, otherwise the generic per-order-time report.
+     */
+    public static function reportUrl(OrderTime $orderTime): string
+    {
+        return self::DEDICATED_REPORT_URLS[$orderTime->name] ?? '/order-admin/shop-report-time/' . $orderTime->id;
+    }
+
+    /**
+     * Generic shop report for any order time added in order_times. Same
+     * layout as the beverage report: shops come from shop_routes (the
+     * shop's route for this order time), and product rows are limited to
+     * items available for this order time.
+     */
+    public function indexTime(Request $request, OrderTime $orderTime)
+    {
+        if (isset(self::DEDICATED_REPORT_URLS[$orderTime->name])) {
+            return redirect(self::DEDICATED_REPORT_URLS[$orderTime->name]);
+        }
+
+        return view('order-admin.shop-report-time', $this->orderTimeReportData($request, $orderTime));
+    }
+
+    public function fullScreenTime(Request $request, OrderTime $orderTime)
+    {
+        return view('order-admin.shop-report-time-full-screen', $this->orderTimeReportData($request, $orderTime));
+    }
+
+    public function exportTime(Request $request, OrderTime $orderTime)
+    {
+        return view('order-admin.partials.shop-report-time-export-table', $this->orderTimeReportData($request, $orderTime));
+    }
+
+    private function orderTimeReportData(Request $request, OrderTime $orderTime): array
+    {
+        $currentDate = $request->filled('date') ? $request->input('date') : now()->toDateString();
+        $state = $request->filled('state') ? $request->input('state') : 'Processing';
+
+        $shops = DB::table('shop_routes')
+            ->join('shops', 'shops.id', '=', 'shop_routes.shop_id')
+            ->join('routes', 'routes.id', '=', 'shop_routes.route_id')
+            ->where('shop_routes.order_time_id', $orderTime->id)
+            ->whereIn('routes.type', ['Normal', 'Special', 'PBD'])
+            ->select('shops.*', 'shops.name as shop_name', 'routes.id as route_id', 'routes.name as route_name', 'routes.type as route_type')
+            ->orderBy('routes.id')
+            ->get()
+            ->groupBy('route_type')
+            ->map(fn ($group) => $group->groupBy('route_id'));
+
+        $products = Products::forPeriod($orderTime->name)
+            ->orderBy('item_number', 'asc')
+            ->get();
+        $orderMap = $this->buildOrderMap($orderTime->name, $state, $currentDate);
+
+        return [
+            'orderTime' => $orderTime,
             'products' => $products,
             'header_normal' => $shops['Normal'] ?? collect(),
             'header_special' => $shops['Special'] ?? collect(),
