@@ -65,9 +65,10 @@
                                                     <th class="border-0">Contact</th>
                                                     <th class="border-0">Assigned Rep</th>
                                                     <th class="border-0">Price Range</th>
-                                                    <th class="border-0">Morning Route</th>
-                                                    <th class="border-0">Evening Route</th>
-                                                    <th class="border-0">Beverage Route</th>
+                                                    {{-- One column per order time, so a newly added order time gets its own route column. --}}
+                                                    @foreach ($order_times as $order_time)
+                                                    <th class="border-0">{{ $order_time->name }} Route</th>
+                                                    @endforeach
                                                     <th class="border-0">Order Time</th>
                                                     <th class="border-0">Type</th>
                                                 </tr>
@@ -98,9 +99,10 @@
                                                     <td>{{ $shop->contact }}</td>
                                                     <td>{{ $shop->rep_name }}</td>
                                                     <td>{{ $shop->price_range }}</td>
-                                                    <td>{{ $shop->morning_route }}</td>
-                                                    <td>{{ $shop->evening_route }}</td>
-                                                    <td>{{ $shop->beverage_route }}</td>
+                                                    @php $row_routes = $shop_routes->get($shop->id, []); @endphp
+                                                    @foreach ($order_times as $order_time)
+                                                    <td>{{ $route_names[$row_routes[$order_time->id] ?? 0] ?? 'none' }}</td>
+                                                    @endforeach
                                                     <td>{{ implode(', ', \App\Models\Shops::parseOrderTimes($shop->order_time)) }}</td>
                                                     <td>{{ $shop->type }}</td>
                                                 </tr>
@@ -232,9 +234,10 @@
                                                     <th class="border-0">Contact</th>
                                                     <th class="border-0">Assigned Rep</th>
                                                     <th class="border-0">Price Range</th>
-                                                    <th class="border-0">Morning Route</th>
-                                                    <th class="border-0">Evening Route</th>
-                                                    <th class="border-0">Beverage Route</th>
+                                                    {{-- One column per order time, so a newly added order time gets its own route column. --}}
+                                                    @foreach ($order_times as $order_time)
+                                                    <th class="border-0">{{ $order_time->name }} Route</th>
+                                                    @endforeach
                                                     <th class="border-0">Order Time</th>
                                                     <th class="border-0">Type</th>
                                                     <th class="border-0">Actions</th>
@@ -266,9 +269,10 @@
                                                     <td>{{ $shop->contact }}</td>
                                                     <td>{{ $shop->rep_name }}</td>
                                                     <td>{{ $shop->price_range }}</td>
-                                                    <td>{{ $shop->morning_route }}</td>
-                                                    <td>{{ $shop->evening_route }}</td>
-                                                    <td>{{ $shop->beverage_route }}</td>
+                                                    @php $row_routes = $shop_routes->get($shop->id, []); @endphp
+                                                    @foreach ($order_times as $order_time)
+                                                    <td>{{ $route_names[$row_routes[$order_time->id] ?? 0] ?? 'none' }}</td>
+                                                    @endforeach
                                                     <td>{{ implode(', ', \App\Models\Shops::parseOrderTimes($shop->order_time)) }}</td>
                                                     <td>{{ $shop->type }}</td>
                                                     <td class="d-inline-flex">

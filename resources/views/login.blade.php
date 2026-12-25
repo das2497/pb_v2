@@ -274,6 +274,7 @@
             }
         }
     </style>
+    @include('partials.christmas-theme', ['scene' => 'night'])
 </head>
 
 <body>

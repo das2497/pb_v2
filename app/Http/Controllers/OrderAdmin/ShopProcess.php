@@ -54,6 +54,8 @@ class ShopProcess extends Controller
             'order_times' => $order_times,
             'routes_by_time' => $routes_by_time,
             'shop_routes' => $shop_routes,
+            // Route name by id, for the per-order-time route columns.
+            'route_names' => $routes_by_time->flatten()->pluck('name', 'id')->all(),
             'shops' => $shops,
             'date' => $date
         ]);
@@ -63,26 +65,35 @@ class ShopProcess extends Controller
     {
         $request->validate((new StoreShopRequest())->rules());
 
-        User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'role' => 'shop',
-            'password' => Hash::make($request->password)
-        ]);
+        // One transaction, so a failure part-way never leaves a shop login
+        // (users row) behind without its shop.
+        DB::transaction(function () use ($request) {
+            User::create([
+                'name' => $request->name,
+                'email' => $request->email,
+                'role' => 'shop',
+                'password' => Hash::make($request->password)
+            ]);
 
-        $shop = Shops::create([
-            'name' => $request->name,
-            'sinhala_name' => $request->name_sinhala,
-            'branch_code' => $request->branch_code,
-            'email' => $request->email,
-            'contact' => $request->contact,
-            'price_range' => $request->price_range,
-            'order_time' => '',
-            'type' => $request->type,
-        ]);
+            $shop = Shops::create([
+                'name' => $request->name,
+                'sinhala_name' => $request->name_sinhala,
+                'branch_code' => $request->branch_code,
+                'email' => $request->email,
+                'contact' => $request->contact,
+                'price_range' => $request->price_range,
+                'order_time' => '',
+                'type' => $request->type,
+                // The legacy route columns are NOT NULL with no default;
+                // 'none' is what syncRoutes() below writes for an order
+                // time without a route, and it overwrites these anyway.
+                'morning_route' => 'none',
+                'evening_route' => 'none',
+            ]);
 
-        // Saves the routes and derives order_time from them.
-        $shop->syncRoutes($request->input('routes', []));
+            // Saves the routes and derives order_time from them.
+            $shop->syncRoutes($request->input('routes', []));
+        });
 
         return redirect('/order-admin/add-shop')->with('success', 'Successfully Added!');
     }

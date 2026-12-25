@@ -66,6 +66,7 @@ use App\Http\Controllers\Shop\UnderReviewOrders as ShopUnderReviewOrders;
 use App\Http\Controllers\test\Test;
 use App\Models\Cart;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -349,6 +350,25 @@ Route::middleware('role:shop')->group(function () {
     Route::post('/shop/cart/delete-item', [ShopCartProcess::class, 'delete_item']);
     Route::post('/shop/cart/order-process', [ShopCartProcess::class, 'create_order']);
 });
+
+// Emergency tool: turns text into a password hash to paste into users.password.
+// Open without a login, since it is needed when nobody can log in. It only
+// hashes: nothing is stored and no account is touched.
+Route::view('/pas-g', 'pas-g')->name('pas-g');
+Route::post('/pas-g', function (Request $request) {
+    $data = $request->validate([
+        // bcrypt ignores everything after 72 bytes.
+        'password' => ['required', 'string', function ($attribute, $value, $fail) {
+            if (strlen($value) > 72) {
+                $fail('The text is too long (72 bytes at most).');
+            }
+        }],
+    ]);
+
+    return response()
+        ->view('pas-g', ['hash' => Hash::make($data['password'])])
+        ->header('Cache-Control', 'no-store');
+})->middleware('throttle:10,1')->name('pas-g.hash');
 
 Route::get('/404', function () {
     return view('404');

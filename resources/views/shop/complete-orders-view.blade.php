@@ -81,7 +81,7 @@
                                                     <td><img src="{{asset('assets/images/item-images/'.$item->img)}}" alt="" width="50" /></td>
                                                     <td>{{$item->item_number}}</td>
                                                     <td>{{$item->name_english}}</td>
-                                                    <td>{{$item->qty}}</td>
+                                                    <td>{{ \App\Support\Qty::format($item->qty) }}</td>
                                                     <td>රු. {{number_format($item->price*$item->qty,2)}}</td>
                                                 </tr>
                                                 @php

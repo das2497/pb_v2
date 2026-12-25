@@ -590,6 +590,7 @@
 
     .action-btn svg { width: 11px; height: 11px; fill: currentColor; flex-shrink: 0; }
   </style>
+    @include('partials.christmas-theme', ['scene' => 'snow'])
 </head>
 
 <body>

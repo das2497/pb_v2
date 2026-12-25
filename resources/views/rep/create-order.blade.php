@@ -3,7 +3,7 @@
 @section('title', 'Rep | Create Order')
 
 @push('styles')
-<link rel="stylesheet" href="{{ asset('assets/css/rep-order-theme.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/rep-order-theme.css') }}?v={{ filemtime(public_path('assets/css/rep-order-theme.css')) }}">
 @endpush
 
 @section('content')

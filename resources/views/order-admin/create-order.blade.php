@@ -3,7 +3,7 @@
 @section('title', 'Order Admin | Create Order')
 
 @push('styles')
-<link rel="stylesheet" href="{{ asset('assets/css/order-admin-order-theme.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/order-admin-order-theme.css') }}?v={{ filemtime(public_path('assets/css/order-admin-order-theme.css')) }}">
 @endpush
 
 @section('content')

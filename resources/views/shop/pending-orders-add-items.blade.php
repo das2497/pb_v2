@@ -99,7 +99,7 @@
                                                     <td>{{$product->name_english}}</td>
                                                     <td>
                                                         @if (isset($cart_items) && $cart_items->contains('item_number', $product->item_number))
-                                                        <input class="form-control" type="number" name="qty" value="{{ $cart_items->firstWhere('item_number', $product->item_number)->qty }}" disabled style="min-width: 100px;">
+                                                        <input class="form-control" type="number" name="qty" value="{{ \App\Support\Qty::format($cart_items->firstWhere('item_number', $product->item_number)->qty) }}" disabled style="min-width: 100px;">
                                                     </td>
                                                     <td>
                                                     <td><button class="btn btn-outline-success disabled">Add item to pending orders</button></td>

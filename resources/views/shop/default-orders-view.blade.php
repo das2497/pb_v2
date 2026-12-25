@@ -95,7 +95,7 @@
                                                     <td>{{$item->name_english}}</td>
                                                     <form action="/shop/default-orders-update-item" method="POST">
                                                         <td><input type="number" style="width: 200px;" name="qty" class="form-control"
-                                                                value="{{$item->qty}}" min="0" step="0.01" required pattern="[0-9]+(\.[0-9]+)?"></td>
+                                                                value="{{ \App\Support\Qty::format($item->qty) }}" min="0" step="0.01" required pattern="[0-9]+(\.[0-9]+)?"></td>
                                                         <td><input type="text" class="form-control" style="width: 200px;"
                                                                 name="remarke" value="{{$item->remarke}}" /></td>
                                                         @csrf

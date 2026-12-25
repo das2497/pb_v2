@@ -124,4 +124,16 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Christmas Theme
+    |--------------------------------------------------------------------------
+    |
+    | Shows the seasonal colours and falling snow on every screen. Set
+    | CHRISTMAS_THEME=false in the ".env" file once the season is over.
+    |
+    */
+
+    'christmas_theme' => env('CHRISTMAS_THEME', true),
+
 ];

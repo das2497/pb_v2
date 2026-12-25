@@ -33,7 +33,10 @@
             <div class="oa-order-label-chip {{ $inCart ? 'in-cart' : '' }}" title="{{ $product->name_english }}">
                 <div class="oa-order-label-top">
                     <img class="oa-order-label-img" src="{{ asset('assets/images/item-images/'.$product->img) }}" alt="" loading="lazy">
-                    <span class="oa-order-label-name">{{ $product->name_english }}</span>
+                    <div class="oa-order-label-text">
+                        <span class="oa-order-label-name">{{ $product->name_english }}</span>
+                        <span class="oa-order-label-code">{{ $product->item_number }}</span>
+                    </div>
                 </div>
                 <div class="oa-order-label-bottom">
                 <span class="oa-order-label-price">රු. {{ number_format($price, 2) }}</span>

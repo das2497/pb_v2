@@ -142,7 +142,7 @@
                                                     <td>{{$item->item_number}}</td>
                                                     <td>{{$item->name_english}}</td>
                                                     <td>{{$item->main_category}}</td>
-                                                    <td><input form="itemForm{{ $loop->index }}" type="number" class="form-control" min="0" step="0.01" required pattern="[0-9]+(\.[0-9]+)?" value="{{$item->qty}}" name="qty" style="min-width: 100px;"></td>
+                                                    <td><input form="itemForm{{ $loop->index }}" type="number" class="form-control" min="0" step="0.01" required pattern="[0-9]+(\.[0-9]+)?" value="{{ \App\Support\Qty::format($item->qty) }}" name="qty" style="min-width: 100px;"></td>
                                                     <td><input form="itemForm{{ $loop->index }}" type="text" class="form-control" value="{{$item->remarke}}" name="remarke" style="min-width: 200px;"></td>
                                                     <td>රු. {{number_format($item->price*$item->qty,2)}}</td>
                                                     <td><button form="itemForm{{ $loop->index }}" type="submit" class="btn btn-outline-warning m-l-10">Update</button></td>

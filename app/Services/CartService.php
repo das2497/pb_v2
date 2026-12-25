@@ -8,6 +8,7 @@ use App\Models\Orders;
 use App\Models\Products;
 use App\Models\Shops;
 use App\Services\Support\PreventsDuplicateSubmission;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Centralizes add-to-cart / add-all-to-cart / update / delete, previously
@@ -30,63 +31,73 @@ class CartService
     use PreventsDuplicateSubmission;
 
     /**
-     * The duplicate-item guard only fires for an item already in the cart
-     * as part of a Default (standing order) template — this is the real
-     * current behavior, not a simplification: a second, unrelated add of
-     * the same item_number is NOT blocked today.
+     * An item may be in a shop's open cart (order_number null) only once:
+     * adding it again — whether a plain add, an "add all", or a repeated
+     * click — is rejected rather than creating a second row, which would
+     * otherwise become a duplicate line on the order placed from the cart.
      */
-    public function assertNotDuplicateDefaultItem(Shops $shop, string $itemNumber): void
+    public function assertNotAlreadyInCart(Shops $shop, string $itemNumber): void
     {
-        if ($this->cartAlreadyHasDefaultItem($shop, $itemNumber)) {
-            throw new \RuntimeException('Cart already have this item');
+        if ($this->cartAlreadyHasItem($shop, $itemNumber)) {
+            throw new \RuntimeException("Cart already have this item ({$itemNumber})");
         }
     }
 
     public function addItemToCart(Shops $shop, Products $product, float $qty, ?string $remark = null): Cart
     {
-        $this->assertNotDuplicateDefaultItem($shop, $product->item_number);
+        return DB::transaction(function () use ($shop, $product, $qty, $remark) {
+            $this->lockShopCart($shop);
+            $this->assertNotAlreadyInCart($shop, $product->item_number);
 
-        return Cart::create([
-            'item_number' => $product->item_number,
-            'qty' => $qty,
-            'price' => $product->priceFor($shop),
-            'remarke' => $remark,
-            'shop_bc_number' => $shop->branch_code,
-        ]);
+            return Cart::create([
+                'item_number' => $product->item_number,
+                'qty' => $qty,
+                'price' => $product->priceFor($shop),
+                'remarke' => $remark,
+                'shop_bc_number' => $shop->branch_code,
+            ]);
+        });
     }
 
     /**
+     * All-or-nothing: if any selected item is already in the cart, nothing
+     * is added.
+     *
      * @param array<int, array{item_number: string, qty: float}> $items
      * @return Cart[]
      */
     public function addAllItemsToCart(Shops $shop, array $items): array
     {
-        $created = [];
+        return DB::transaction(function () use ($shop, $items) {
+            $this->lockShopCart($shop);
 
-        foreach ($items as $entry) {
-            $itemNumber = $entry['item_number'];
-            $qty = round((float) ($entry['qty'] ?? 0), 2);
+            $created = [];
 
-            $this->assertNotDuplicateDefaultItem($shop, $itemNumber);
+            foreach ($items as $entry) {
+                $itemNumber = $entry['item_number'];
+                $qty = round((float) ($entry['qty'] ?? 0), 2);
 
-            if ($qty <= 0) {
-                continue;
+                if ($qty <= 0) {
+                    continue;
+                }
+
+                $product = Products::where('item_number', $itemNumber)->first();
+                if (!$product) {
+                    continue;
+                }
+
+                $this->assertNotAlreadyInCart($shop, $itemNumber);
+
+                $created[] = Cart::create([
+                    'item_number' => $itemNumber,
+                    'qty' => $qty,
+                    'price' => $product->priceFor($shop),
+                    'shop_bc_number' => $shop->branch_code,
+                ]);
             }
 
-            $product = Products::where('item_number', $itemNumber)->first();
-            if (!$product) {
-                continue;
-            }
-
-            $created[] = Cart::create([
-                'item_number' => $itemNumber,
-                'qty' => $qty,
-                'price' => $product->priceFor($shop),
-                'shop_bc_number' => $shop->branch_code,
-            ]);
-        }
-
-        return $created;
+            return $created;
+        });
     }
 
     public function updateCartItemQty(string $itemNumber, string $branchCode, float $qty, ?string $remark): void
@@ -109,8 +120,8 @@ class CartService
      * Adds a new item to an order that already exists (after creation,
      * from the "add item" screens), bumping the order's total_price by
      * the item's contribution. Distinct from addItemToCart() above,
-     * which targets the pre-order cart and enforces the default-item
-     * duplicate guard — none of the 8 "add item to an existing order"
+     * which targets the pre-order cart and rejects an item already in
+     * it — none of the 8 "add item to an existing order"
      * controllers (OrderAdmin/Rep/Shop x Pending/Processing/Under-Review/
      * Default) check for that, so this primitive doesn't either.
      */
@@ -214,12 +225,22 @@ class CartService
         ]);
     }
 
-    private function cartAlreadyHasDefaultItem(Shops $shop, string $itemNumber): bool
+    private function cartAlreadyHasItem(Shops $shop, string $itemNumber): bool
     {
         return Cart::where('item_number', $itemNumber)
             ->where('shop_bc_number', $shop->branch_code)
-            ->whereNotNull('default_name')
             ->whereNull('order_number')
             ->exists();
+    }
+
+    /**
+     * Serializes cart writes for one shop (row lock on the shop, held until
+     * the surrounding transaction commits), so two simultaneous requests —
+     * a double-click, a retried submit — can't both pass the "already in
+     * cart" check and insert the same item twice.
+     */
+    private function lockShopCart(Shops $shop): void
+    {
+        Shops::whereKey($shop->getKey())->lockForUpdate()->first();
     }
 }

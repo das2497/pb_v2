@@ -89,6 +89,59 @@ class CartServiceTest extends TestCase
         $this->assertDatabaseHas('logs', ['type' => 'Add To Cart']);
     }
 
+    public function test_cannot_add_an_item_already_in_the_open_cart(): void
+    {
+        $shop = Shops::factory()->create();
+        $product = Products::factory()->create();
+
+        $this->service->addItemToCart($shop, $product, 1);
+
+        try {
+            $this->service->addItemToCart($shop, $product, 2);
+            $this->fail('Expected the second add of the same item to be rejected.');
+        } catch (\RuntimeException $e) {
+            $this->assertStringContainsString('Cart already have this item', $e->getMessage());
+        }
+
+        $this->assertSame(1, Cart::where('item_number', $product->item_number)->whereNull('order_number')->count());
+    }
+
+    public function test_an_item_on_a_placed_order_does_not_block_adding_it_to_the_cart_again(): void
+    {
+        $shop = Shops::factory()->create();
+        $product = Products::factory()->create();
+        Cart::factory()->create([
+            'item_number' => $product->item_number,
+            'shop_bc_number' => $shop->branch_code,
+            'order_number' => 'placed-order',
+        ]);
+
+        $this->service->addItemToCart($shop, $product, 1);
+
+        $this->assertSame(1, Cart::where('item_number', $product->item_number)->whereNull('order_number')->count());
+    }
+
+    public function test_add_all_adds_nothing_if_any_selected_item_is_already_in_the_cart(): void
+    {
+        $shop = Shops::factory()->create();
+        $productA = Products::factory()->create();
+        $productB = Products::factory()->create();
+        $this->service->addItemToCart($shop, $productB, 1);
+
+        try {
+            $this->service->addAllItemsToCart($shop, [
+                ['item_number' => $productA->item_number, 'qty' => 1],
+                ['item_number' => $productB->item_number, 'qty' => 1],
+            ]);
+            $this->fail('Expected add-all to be rejected.');
+        } catch (\RuntimeException $e) {
+            $this->assertStringContainsString($productB->item_number, $e->getMessage());
+        }
+
+        $this->assertDatabaseMissing('carts', ['item_number' => $productA->item_number]);
+        $this->assertSame(1, Cart::where('item_number', $productB->item_number)->count());
+    }
+
     public function test_update_qty_updates_quantity_and_remark_and_logs(): void
     {
         $cart = Cart::factory()->create(['item_number' => 'ITM-1', 'shop_bc_number' => 'BC-1', 'order_number' => null, 'qty' => '1']);

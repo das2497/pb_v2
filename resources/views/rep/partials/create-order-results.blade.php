@@ -34,7 +34,10 @@
             <div class="rep-order-label-chip {{ $inCart ? 'in-cart' : '' }}" title="{{ $product->name_english }}">
                 <div class="rep-order-label-top">
                     <img class="rep-order-label-img" src="{{ asset('assets/images/item-images/'.$product->img) }}" alt="" loading="lazy">
-                    <span class="rep-order-label-name">{{ $product->name_english }}</span>
+                    <div class="rep-order-label-text">
+                        <span class="rep-order-label-name">{{ $product->name_english }}</span>
+                        <span class="rep-order-label-code">{{ $product->item_number }}</span>
+                    </div>
                 </div>
                 <div class="rep-order-label-bottom">
                 <span class="rep-order-label-price">රු. {{ number_format($price, 2) }}</span>

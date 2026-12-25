@@ -18,6 +18,7 @@
             margin: 0 auto 24px;
         }
     </style>
+    @include('partials.christmas-theme')
 </head>
 
 <body>

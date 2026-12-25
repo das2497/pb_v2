@@ -1,0 +1,230 @@
+/* ==========================================================================
+   Seasonal Christmas theme, loaded on every screen by
+   partials/christmas-theme.blade.php. Switch off: CHRISTMAS_THEME=false.
+   <html data-xmas="day|night|snow|calm"> picks the rules that apply.
+   ========================================================================== */
+
+:root {
+    --xmas-red: #a81c2b;
+    --xmas-red-dark: #7f1220;
+    --xmas-pine: #1f6b48;
+    --xmas-pine-dark: #175338;
+    --xmas-pine-night: #10362a;
+    --xmas-gold: #f2c14e;
+    --xmas-ice: #cfe1ee;
+}
+
+/* Behind the content, so a flake can never hide a quantity or a price. */
+.xmas-snow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* These screens have opaque dark panels, so the snow falls in front there... */
+html[data-xmas="night"] .xmas-snow,
+html[data-xmas="snow"] .xmas-snow {
+    z-index: 5;
+}
+
+/* ...but still behind the login form. */
+html[data-xmas="night"] .form-panel {
+    position: relative;
+    z-index: 6;
+}
+
+/* ------------------------------ App screens ------------------------------ */
+
+html[data-xmas="day"] {
+    /* The role themes read their colours from these. */
+    --bakery-orange: var(--xmas-pine);
+    --bakery-orange-dark: var(--xmas-pine-dark);
+    --rep-order-primary: var(--xmas-pine);
+    --rep-order-primary-dark: var(--xmas-pine-dark);
+    --oa-order-primary: var(--xmas-pine);
+    --oa-order-primary-dark: var(--xmas-pine-dark);
+}
+
+html[data-xmas="day"] body {
+    background: var(--xmas-ice);
+}
+
+/* Top bar */
+html[data-xmas="day"] .dashboard-header .navbar {
+    background: linear-gradient(90deg, var(--xmas-red-dark), var(--xmas-red)) !important;
+    border-bottom-color: var(--xmas-red-dark);
+}
+
+html[data-xmas="day"] .dashboard-header .navbar-brand,
+html[data-xmas="day"] .dashboard-header .navbar-brand:hover,
+html[data-xmas="day"] .dashboard-header .navbar-toggler {
+    color: #fff;
+}
+
+html[data-xmas="day"] .dashboard-header .navbar-toggler {
+    background-color: transparent;
+}
+
+html[data-xmas="day"] .dashboard-header .nav-user-img img {
+    border: 2px solid var(--xmas-gold);
+}
+
+html[data-xmas="day"] .nav-user-info {
+    background-color: var(--xmas-pine);
+}
+
+/* Santa hat on the logo */
+html[data-xmas="day"] .dashboard-header .navbar-brand {
+    position: relative;
+}
+
+html[data-xmas="day"] .dashboard-header .navbar-brand::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 4px;
+    width: 30px;
+    height: 24px;
+    transform: rotate(-14deg);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 24'%3E%3Cpath d='M5 18C6 8 13 2 20 4c4 1 6 5 7 10l-4-3c1 3 1 5 1 7z' fill='%23e2323f' stroke='%237f1220' stroke-width='.8'/%3E%3Crect x='2' y='16' width='24' height='6' rx='3' fill='%23fff'/%3E%3Ccircle cx='26.5' cy='14' r='3' fill='%23fff'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+@media (max-width: 991.98px) {
+    /* Smaller logo with less padding, next to the menu button. */
+    html[data-xmas="day"] .dashboard-header .navbar-brand::before {
+        left: 1px;
+        top: 2px;
+        width: 22px;
+        height: 18px;
+    }
+}
+
+/* String of lights under the top bar: two sets of bulbs that take turns */
+html[data-xmas="day"] .dashboard-header .navbar::before,
+html[data-xmas="day"] .dashboard-header .navbar::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 20px;
+    pointer-events: none;
+    background-repeat: repeat-x;
+    animation: xmas-twinkle 2.4s ease-in-out infinite;
+}
+
+html[data-xmas="day"] .dashboard-header .navbar::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='20'%3E%3Cellipse cx='15' cy='11' rx='4' ry='6' fill='%23e2323f'/%3E%3Cellipse cx='75' cy='11' rx='4' ry='6' fill='%232fa35f'/%3E%3C/svg%3E");
+}
+
+html[data-xmas="day"] .dashboard-header .navbar::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='20'%3E%3Cellipse cx='45' cy='11' rx='4' ry='6' fill='%23f2b632'/%3E%3Cellipse cx='105' cy='11' rx='4' ry='6' fill='%233b8fd6'/%3E%3C/svg%3E");
+    animation-delay: -1.2s;
+}
+
+@keyframes xmas-twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .4; }
+}
+
+/* Sidebar */
+html[data-xmas="day"] .sidebar-dark {
+    background-color: var(--xmas-pine-night);
+}
+
+html[data-xmas="day"] .nav-left-sidebar .submenu {
+    background: #0b291f;
+}
+
+html[data-xmas="day"] .sidebar-dark .nav-divider {
+    color: var(--xmas-gold);
+}
+
+html[data-xmas="day"] .sidebar-dark.nav-left-sidebar .navbar-nav .nav-link,
+html[data-xmas="day"] .sidebar-dark.nav-left-sidebar .nav-link i {
+    color: #bfd6ca;
+}
+
+html[data-xmas="day"] .sidebar-dark.nav-left-sidebar .navbar-nav .nav-link:hover,
+html[data-xmas="day"] .sidebar-dark.nav-left-sidebar .navbar-nav .nav-link:focus {
+    color: #fff;
+    background-color: var(--xmas-pine-dark);
+}
+
+html[data-xmas="day"] .sidebar-dark.nav-left-sidebar .navbar-nav .nav-link.active,
+html[data-xmas="day"] .sidebar-dark.nav-left-sidebar .navbar-nav .nav-link.active i {
+    color: #fff;
+    background-color: var(--xmas-red);
+}
+
+html[data-xmas="day"] .card.border-top-primary {
+    border-top-color: var(--xmas-red) !important;
+}
+
+/* Main buttons are green: red stays reserved for delete / cancel. */
+html[data-xmas="day"] .btn-primary {
+    background-color: var(--xmas-pine);
+    border-color: var(--xmas-pine);
+}
+
+html[data-xmas="day"] .btn-primary:hover,
+html[data-xmas="day"] .btn-primary:focus,
+html[data-xmas="day"] .btn-primary:not(:disabled):not(.disabled):active {
+    background-color: var(--xmas-pine-dark);
+    border-color: var(--xmas-pine-dark);
+}
+
+html[data-xmas="day"] .btn-primary:focus {
+    box-shadow: 0 0 0 .2rem rgba(31, 107, 72, .35);
+}
+
+/* ------------------------- Login / password screens ---------------------- */
+
+html[data-xmas="night"] {
+    --rep-primary: var(--xmas-red);
+    --rep-primary-dark: var(--xmas-red-dark);
+    --rep-accent: var(--xmas-gold);
+}
+
+html[data-xmas="night"] body {
+    background: linear-gradient(180deg, #0b1d33 0%, #1c4460 100%);
+}
+
+html[data-xmas="night"] .btn-login {
+    background: var(--xmas-pine);
+}
+
+html[data-xmas="night"] .btn-login:hover:not(:disabled) {
+    background: var(--xmas-pine-dark);
+    box-shadow: 0 10px 20px rgba(23, 83, 56, .3);
+}
+
+html[data-xmas="night"] .login-shell .form-control:focus {
+    border-color: var(--xmas-pine);
+    box-shadow: 0 0 0 3px rgba(31, 107, 72, .18);
+}
+
+/* -------------------------------- Comfort -------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-xmas] .dashboard-header .navbar::before,
+    html[data-xmas] .dashboard-header .navbar::after {
+        animation: none;
+    }
+}
+
+@media print {
+    .xmas-snow,
+    html[data-xmas] .dashboard-header .navbar::before,
+    html[data-xmas] .dashboard-header .navbar::after {
+        display: none;
+    }
+
+    html[data-xmas="day"] body {
+        background: #fff;
+    }
+}

@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="{{ asset('assets/vendor/fonts/material-design-iconic-font/css/materialdesignicons.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/vendor/fonts/flag-icon-css/flag-icon.min.css') }}">
     @stack('styles')
+    @include('partials.christmas-theme', ['scene' => 'calm'])
 </head>
 
 <body class="table-dark">

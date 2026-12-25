@@ -159,6 +159,25 @@ class ShopRoutesTest extends TestCase
         $this->assertSame(['Morning'], $shop->fresh()->allowedOrderTimes());
     }
 
+    public function test_shop_list_has_a_route_column_per_order_time(): void
+    {
+        $chips = OrderTime::create(['name' => 'Chips']);
+        $chipsRoute = Routes::factory()->create(['time' => 'Chips', 'name' => 'Chips Route A']);
+        $shop = Shops::factory()->create();
+        $shop->syncRoutes([$chips->id => $chipsRoute->id]);
+        $rep = \App\Models\Rep::factory()->create();
+        $this->post('/order-admin/rep-assign', ['rep_id' => $rep->id, 'shop_id' => $shop->id]);
+
+        $this->get('/order-admin/add-shop')
+            ->assertOk()
+            ->assertSeeInOrder(['Morning Route', 'Evening Route', 'Beverage Route', 'Chips Route', 'Order Time'])
+            ->assertSee('Chips Route A');
+
+        // Once an order time is removed, its column goes with it.
+        $this->beverage->delete();
+        $this->get('/order-admin/add-shop')->assertOk()->assertDontSee('Beverage Route');
+    }
+
     public function test_route_time_cannot_change_while_shops_use_it(): void
     {
         $route = Routes::factory()->create(['time' => 'Morning']);

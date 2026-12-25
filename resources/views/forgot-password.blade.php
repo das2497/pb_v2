@@ -137,6 +137,7 @@
             text-decoration: underline;
         }
     </style>
+    @include('partials.christmas-theme', ['scene' => 'night'])
 </head>
 
 <body>

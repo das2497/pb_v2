@@ -114,6 +114,7 @@
             color: rgba(255, 255, 255, 0.5);
         }
     </style>
+    @include('partials.christmas-theme', ['scene' => 'night'])
 </head>
 
 <body>

@@ -97,7 +97,7 @@
                                                     <td>{{$product->name_english}}</td>
                                                     @if ($inCart)
                                                     <td>
-                                                        <input class="form-control" type="number" value="{{ $cart_items->firstWhere('item_number', $product->item_number)->qty }}" disabled>
+                                                        <input class="form-control" type="number" value="{{ \App\Support\Qty::format($cart_items->firstWhere('item_number', $product->item_number)->qty) }}" disabled>
                                                     </td>
                                                     <td><button class="btn btn-outline-success disabled" disabled>Already in order</button></td>
                                                     @else

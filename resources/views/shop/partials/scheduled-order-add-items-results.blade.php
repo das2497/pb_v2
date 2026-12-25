@@ -19,7 +19,10 @@
             <div class="bakery-label-chip {{ $inOrder ? 'in-cart' : '' }}" title="{{ $product->name_english }}">
                 <div class="bakery-label-top">
                     <img class="bakery-label-img" src="{{ asset('assets/images/item-images/'.$product->img) }}" alt="" loading="lazy">
-                    <span class="bakery-label-name">{{ $product->name_english }}</span>
+                    <div class="bakery-label-text">
+                        <span class="bakery-label-name">{{ $product->name_english }}</span>
+                        <span class="bakery-label-code">{{ $product->item_number }}</span>
+                    </div>
                 </div>
                 <div class="bakery-label-bottom">
                 <span class="bakery-label-price">රු. {{ number_format($product->unit_price, 2) }}</span>
