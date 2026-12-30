@@ -1,17 +1,28 @@
 /* ==========================================================================
-   Seasonal Christmas theme, loaded on every screen by
+   Seasonal "Happy New Year" theme (red & gold), loaded on every screen by
    partials/christmas-theme.blade.php. Switch off: CHRISTMAS_THEME=false.
    <html data-xmas="day|night|snow|calm"> picks the rules that apply.
+   --ny-year is set by the partial (next year during December).
    ========================================================================== */
 
 :root {
-    --xmas-red: #a81c2b;
-    --xmas-red-dark: #7f1220;
-    --xmas-pine: #1f6b48;
-    --xmas-pine-dark: #175338;
-    --xmas-pine-night: #10362a;
-    --xmas-gold: #f2c14e;
-    --xmas-ice: #cfe1ee;
+    --ny-red: #d71f2b;
+    --ny-red-bright: #e8333c;
+    --ny-red-dark: #9e0f1b;
+    --ny-wine: #6d0812;
+    --ny-wine-deep: #4a050c;
+    --ny-gold: #f5c04a;
+    --ny-gold-dark: #d99a1c;
+    --ny-ink: #1d2140;
+    --ny-muted: #5b5f7a;
+    --ny-bg: #fbf4f4;
+    --ny-card-shadow: 0 6px 22px rgba(120, 20, 30, .08);
+    --ny-script: "Great Vibes", "Brush Script MT", "Segoe Script", cursive;
+
+    /* Older names some pages still read. */
+    --xmas-red: var(--ny-red);
+    --xmas-red-dark: var(--ny-red-dark);
+    --xmas-gold: var(--ny-gold);
 }
 
 /* Behind the content, so a flake can never hide a quantity or a price. */
@@ -37,31 +48,39 @@ html[data-xmas="night"] .form-panel {
     z-index: 6;
 }
 
-/* ------------------------------ App screens ------------------------------ */
+/* ============================== App screens ============================== */
 
 html[data-xmas="day"] {
     /* The role themes read their colours from these. */
-    --bakery-orange: var(--xmas-pine);
-    --bakery-orange-dark: var(--xmas-pine-dark);
-    --rep-order-primary: var(--xmas-pine);
-    --rep-order-primary-dark: var(--xmas-pine-dark);
-    --oa-order-primary: var(--xmas-pine);
-    --oa-order-primary-dark: var(--xmas-pine-dark);
+    --bakery-orange: var(--ny-red);
+    --bakery-orange-dark: var(--ny-red-dark);
+    --bakery-brown: var(--ny-ink);
+    --bakery-cream-soft: #fff7f7;
+    --rep-order-primary: var(--ny-red);
+    --rep-order-primary-dark: var(--ny-red-dark);
+    --oa-order-primary: var(--ny-red);
+    --oa-order-primary-dark: var(--ny-red-dark);
 }
 
 html[data-xmas="day"] body {
-    background: var(--xmas-ice);
+    background: var(--ny-bg);
+    color: var(--ny-muted);
 }
 
-/* Top bar */
+/* ------------------------------- Top bar --------------------------------- */
+
 html[data-xmas="day"] .dashboard-header .navbar {
-    background: linear-gradient(90deg, var(--xmas-red-dark), var(--xmas-red)) !important;
-    border-bottom-color: var(--xmas-red-dark);
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='64' viewBox='0 0 560 64'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M0 4 Q70 40 140 10 T280 12 T420 10 T560 6' stroke='%23164a2c' stroke-width='16'/%3E%3Cpath d='M0 4 Q70 40 140 10 T280 12 T420 10 T560 6' stroke='%232a7a45' stroke-width='9' stroke-dasharray='2 5'/%3E%3Cpath d='M0 4 Q70 40 140 10 T280 12 T420 10 T560 6' stroke='%233f9a5c' stroke-width='4' stroke-dasharray='1 7'/%3E%3C/g%3E%3Cg%3E%3Cline x1='60' y1='22' x2='60' y2='34' stroke='%23d9a13a'/%3E%3Ccircle cx='60' cy='40' r='7' fill='%23e8333c'/%3E%3Ccircle cx='58' cy='38' r='2' fill='%23fff' opacity='.7'/%3E%3Ccircle cx='112' cy='22' r='5' fill='%23f5c04a'/%3E%3Cline x1='190' y1='16' x2='190' y2='30' stroke='%23d9a13a'/%3E%3Ccircle cx='190' cy='37' r='8' fill='%23c4141f'/%3E%3Ccircle cx='187' cy='34' r='2.3' fill='%23fff' opacity='.7'/%3E%3Ccircle cx='250' cy='18' r='5' fill='%23f5c04a'/%3E%3Cline x1='330' y1='16' x2='330' y2='26' stroke='%23d9a13a'/%3E%3Ccircle cx='330' cy='32' r='6' fill='%23f5c04a'/%3E%3Ccircle cx='392' cy='20' r='7' fill='%23e8333c'/%3E%3Ccircle cx='390' cy='18' r='2' fill='%23fff' opacity='.7'/%3E%3Cline x1='470' y1='14' x2='470' y2='28' stroke='%23d9a13a'/%3E%3Ccircle cx='470' cy='35' r='8' fill='%23e8333c'/%3E%3Ccircle cx='467' cy='32' r='2.3' fill='%23fff' opacity='.7'/%3E%3Ccircle cx='530' cy='16' r='5' fill='%23f5c04a'/%3E%3C/g%3E%3Cg fill='%23fff6c8'%3E%3Ccircle cx='30' cy='14' r='1.6'/%3E%3Ccircle cx='96' cy='26' r='1.6'/%3E%3Ccircle cx='160' cy='14' r='1.6'/%3E%3Ccircle cx='226' cy='20' r='1.6'/%3E%3Ccircle cx='296' cy='14' r='1.6'/%3E%3Ccircle cx='360' cy='18' r='1.6'/%3E%3Ccircle cx='432' cy='14' r='1.6'/%3E%3Ccircle cx='502' cy='18' r='1.6'/%3E%3C/g%3E%3C/svg%3E") right -40px top 0 / 560px 64px no-repeat,
+        linear-gradient(90deg, var(--ny-red-dark) 0%, var(--ny-red) 45%, #b5121e 100%) !important;
+    border-bottom: 0;
+    box-shadow: 0 4px 18px rgba(110, 10, 20, .35);
 }
 
 html[data-xmas="day"] .dashboard-header .navbar-brand,
 html[data-xmas="day"] .dashboard-header .navbar-brand:hover,
-html[data-xmas="day"] .dashboard-header .navbar-toggler {
+html[data-xmas="day"] .dashboard-header .navbar-toggler,
+html[data-xmas="day"] .dashboard-header .nav-link {
     color: #fff;
 }
 
@@ -69,159 +88,613 @@ html[data-xmas="day"] .dashboard-header .navbar-toggler {
     background-color: transparent;
 }
 
+html[data-xmas="day"] .dashboard-header .pb-area {
+    color: #fff;
+    border-left-color: rgba(255, 255, 255, .35);
+}
+
+html[data-xmas="day"] .navbar-right-top .nav-item {
+    border-right: 0;
+}
+
 html[data-xmas="day"] .dashboard-header .nav-user-img img {
-    border: 2px solid var(--xmas-gold);
+    border: 2px solid #fff;
+    background: #fff;
 }
 
 html[data-xmas="day"] .nav-user-info {
-    background-color: var(--xmas-pine);
+    background-color: var(--ny-red);
 }
 
-/* Santa hat on the logo */
-html[data-xmas="day"] .dashboard-header .navbar-brand {
-    position: relative;
+html[data-xmas="day"] .nav-user-dropdown {
+    border: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(80, 10, 20, .2);
 }
 
-html[data-xmas="day"] .dashboard-header .navbar-brand::before {
-    content: "";
-    position: absolute;
-    left: 10px;
-    top: 4px;
-    width: 30px;
-    height: 24px;
-    transform: rotate(-14deg);
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 24'%3E%3Cpath d='M5 18C6 8 13 2 20 4c4 1 6 5 7 10l-4-3c1 3 1 5 1 7z' fill='%23e2323f' stroke='%237f1220' stroke-width='.8'/%3E%3Crect x='2' y='16' width='24' height='6' rx='3' fill='%23fff'/%3E%3Ccircle cx='26.5' cy='14' r='3' fill='%23fff'/%3E%3C/svg%3E") center / contain no-repeat;
+/* ------------------------------- Sidebar --------------------------------- */
+
+html[data-xmas="day"] .sidebar-dark,
+html[data-xmas="day"] .nav-left-sidebar {
+    background:
+        radial-gradient(circle at 30% 110%, rgba(245, 192, 74, .18), transparent 45%),
+        linear-gradient(180deg, var(--ny-red-dark) 0%, var(--ny-wine) 55%, var(--ny-wine-deep) 100%);
+    box-shadow: 4px 0 18px rgba(80, 5, 15, .25);
 }
 
-@media (max-width: 991.98px) {
-    /* Smaller logo with less padding, next to the menu button. */
-    html[data-xmas="day"] .dashboard-header .navbar-brand::before {
-        left: 1px;
-        top: 2px;
-        width: 22px;
-        height: 18px;
-    }
+html[data-xmas="day"] .nav-left-sidebar .menu-list {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
 }
 
-/* String of lights under the top bar: two sets of bulbs that take turns */
-html[data-xmas="day"] .dashboard-header .navbar::before,
-html[data-xmas="day"] .dashboard-header .navbar::after {
-    content: "";
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    height: 20px;
-    pointer-events: none;
-    background-repeat: repeat-x;
-    animation: xmas-twinkle 2.4s ease-in-out infinite;
-}
-
-html[data-xmas="day"] .dashboard-header .navbar::before {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='20'%3E%3Cellipse cx='15' cy='11' rx='4' ry='6' fill='%23e2323f'/%3E%3Cellipse cx='75' cy='11' rx='4' ry='6' fill='%232fa35f'/%3E%3C/svg%3E");
-}
-
-html[data-xmas="day"] .dashboard-header .navbar::after {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='20'%3E%3Cellipse cx='45' cy='11' rx='4' ry='6' fill='%23f2b632'/%3E%3Cellipse cx='105' cy='11' rx='4' ry='6' fill='%233b8fd6'/%3E%3C/svg%3E");
-    animation-delay: -1.2s;
-}
-
-@keyframes xmas-twinkle {
-    0%, 100% { opacity: 1; }
-    50% { opacity: .4; }
-}
-
-/* Sidebar */
-html[data-xmas="day"] .sidebar-dark {
-    background-color: var(--xmas-pine-night);
+html[data-xmas="day"] .nav-left-sidebar .navbar {
+    padding-top: 14px;
 }
 
 html[data-xmas="day"] .nav-left-sidebar .submenu {
-    background: #0b291f;
+    background: rgba(0, 0, 0, .18);
+    border-radius: 10px;
+    margin: 0 12px 4px;
 }
 
-html[data-xmas="day"] .sidebar-dark .nav-divider {
-    color: var(--xmas-gold);
+html[data-xmas="day"] .sidebar-dark .nav-divider,
+html[data-xmas="day"] .nav-left-sidebar .nav-divider {
+    color: var(--ny-gold);
+    opacity: .85;
 }
 
-html[data-xmas="day"] .sidebar-dark.nav-left-sidebar .navbar-nav .nav-link,
-html[data-xmas="day"] .sidebar-dark.nav-left-sidebar .nav-link i {
-    color: #bfd6ca;
+html[data-xmas="day"] .nav-left-sidebar .navbar-nav .nav-link {
+    border-radius: 10px;
+    margin: 3px 12px;
+    padding: 11px 14px;
+    font-weight: 500;
+    transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
 }
 
-html[data-xmas="day"] .sidebar-dark.nav-left-sidebar .navbar-nav .nav-link:hover,
-html[data-xmas="day"] .sidebar-dark.nav-left-sidebar .navbar-nav .nav-link:focus {
+html[data-xmas="day"] .nav-left-sidebar .submenu .nav .nav-item .nav-link {
+    margin: 2px 6px;
+    padding: 8px 12px 8px 40px;
+}
+
+html[data-xmas="day"] .nav-left-sidebar .navbar-nav .nav-link,
+html[data-xmas="day"] .nav-left-sidebar .nav-link i,
+html[data-xmas="day"] .nav-left-sidebar .submenu .nav .nav-item .nav-link {
+    color: rgba(255, 255, 255, .88);
+}
+
+html[data-xmas="day"] .nav-left-sidebar .navbar-nav .nav-link:hover,
+html[data-xmas="day"] .nav-left-sidebar .navbar-nav .nav-link:focus,
+html[data-xmas="day"] .nav-left-sidebar .submenu .nav .nav-item .nav-link:hover {
     color: #fff;
-    background-color: var(--xmas-pine-dark);
+    background-color: rgba(255, 255, 255, .1);
 }
 
-html[data-xmas="day"] .sidebar-dark.nav-left-sidebar .navbar-nav .nav-link.active,
-html[data-xmas="day"] .sidebar-dark.nav-left-sidebar .navbar-nav .nav-link.active i {
+html[data-xmas="day"] .nav-left-sidebar .navbar-nav .nav-link.active,
+html[data-xmas="day"] .nav-left-sidebar .navbar-nav .nav-link.active i {
     color: #fff;
-    background-color: var(--xmas-red);
 }
 
-html[data-xmas="day"] .card.border-top-primary {
-    border-top-color: var(--xmas-red) !important;
+html[data-xmas="day"] .nav-left-sidebar .navbar-nav .nav-link.active {
+    background: linear-gradient(90deg, var(--ny-red-bright), var(--ny-red));
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .25), inset 0 0 0 1px rgba(255, 255, 255, .12);
 }
 
-/* Main buttons are green: red stays reserved for delete / cancel. */
+html[data-xmas="day"] .nav-left-sidebar .badge {
+    background: var(--ny-gold);
+    color: var(--ny-wine-deep);
+}
+
+/* "Happy New Year 2027" + presents at the foot of the menu. Sits after the
+   menu (never over it), so long menus just push it down. */
+html[data-xmas="day"] .nav-left-sidebar .menu-list::after {
+    content: "Happy\A New Year\A" var(--ny-year, "");
+    white-space: pre;
+    display: block;
+    margin-top: auto;
+    padding: 24px 16px 92px 34px;
+    font-family: var(--ny-script);
+    font-size: 30px;
+    line-height: 1.05;
+    color: #fff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, .35);
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='90' viewBox='0 0 240 90'%3E%3Cg%3E%3Crect x='14' y='34' width='62' height='52' rx='3' fill='%23d71f2b'/%3E%3Crect x='10' y='26' width='70' height='14' rx='3' fill='%23e8333c'/%3E%3Crect x='40' y='26' width='10' height='60' fill='%23f5c04a'/%3E%3Cpath d='M45 26 C30 8 18 18 32 26 M45 26 C60 8 72 18 58 26' stroke='%23f5c04a' stroke-width='5' fill='none'/%3E%3Crect x='86' y='48' width='50' height='38' rx='3' fill='%23f5c04a'/%3E%3Crect x='83' y='42' width='56' height='11' rx='3' fill='%23ffd56b'/%3E%3Crect x='106' y='42' width='8' height='44' fill='%23c4141f'/%3E%3Cpath d='M110 42 C98 28 90 36 101 42 M110 42 C122 28 130 36 119 42' stroke='%23c4141f' stroke-width='4' fill='none'/%3E%3Crect x='146' y='58' width='38' height='28' rx='3' fill='%23b5121e'/%3E%3Crect x='162' y='58' width='6' height='28' fill='%23f5c04a'/%3E%3Ccircle cx='200' cy='76' r='10' fill='%23e8333c'/%3E%3Ccircle cx='196' cy='72' r='3' fill='%23fff' opacity='.6'/%3E%3Crect x='197' y='63' width='6' height='4' fill='%23d9a13a'/%3E%3Cpath d='M214 10 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z' fill='%23ffe9a8'/%3E%3Cpath d='M28 4 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z' fill='%23ffe9a8'/%3E%3C/g%3E%3C/svg%3E") left 8px bottom 6px / 220px auto no-repeat;
+}
+
+
+/* ------------------------------ Page header ------------------------------ */
+
+html[data-xmas="day"] .pageheader-title {
+    color: var(--ny-ink);
+    font-weight: 700;
+    border-left: 5px solid var(--ny-red);
+    padding-left: 12px;
+}
+
+html[data-xmas="day"] .page-header .breadcrumb-link,
+html[data-xmas="day"] .breadcrumb-link {
+    color: var(--ny-red);
+}
+
+/* -------------------------------- Cards ---------------------------------- */
+
+html[data-xmas="day"] .dashboard-content .card {
+    border: 1px solid rgba(215, 31, 43, .06);
+    border-radius: 16px;
+    box-shadow: var(--ny-card-shadow);
+}
+
+html[data-xmas="day"] .dashboard-content .card-header {
+    background: #fff;
+    color: var(--ny-ink);
+    font-weight: 700;
+    border-radius: 16px 16px 0 0 !important;
+    border-bottom: 1px solid rgba(215, 31, 43, .08);
+    position: relative;
+    padding-left: 44px;
+    font-size: 19px;
+}
+
+html[data-xmas="day"] .dashboard-content .card-header::before {
+    content: "";
+    position: absolute;
+    left: 18px;
+    top: 1.3em; /* level with the first line, also when the header wraps */
+    width: 16px;
+    height: 16px;
+    margin-top: -8px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, var(--ny-red-bright), var(--ny-red-dark));
+    box-shadow: 0 3px 8px rgba(215, 31, 43, .35);
+}
+
+/* Headers that bring their own icon keep just that icon. */
+html[data-xmas="day"] .dashboard-content .card-header:has(> i:first-child)::before {
+    display: none;
+}
+
+html[data-xmas="day"] .dashboard-content .card-header:has(> i:first-child) {
+    padding-left: 20px;
+}
+
+html[data-xmas="day"] .dashboard-content .card-header > i:first-child {
+    color: var(--ny-red);
+}
+
+html[data-xmas="day"] .card.border-top-primary,
+html[data-xmas="day"] .dashboard-content .card.border-top-primary {
+    border-top: 0 !important;
+}
+
+/* Count cards: a soft coloured glow along the bottom, one hue per column. */
+html[data-xmas="day"] .row > [class*="col"] > .card.border-top-primary {
+    overflow: hidden;
+    background: #fff;
+}
+
+html[data-xmas="day"] .row > [class*="col"] > .card.border-top-primary::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 46%;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent, var(--ny-tint, rgba(232, 51, 60, .14)));
+    border-radius: 0 0 16px 16px;
+}
+
+html[data-xmas="day"] .row > [class*="col"] > .card.border-top-primary .card-body {
+    position: relative;
+    z-index: 1;
+}
+
+html[data-xmas="day"] .row > [class*="col"]:nth-child(4n+1) > .card.border-top-primary { --ny-tint: rgba(232, 51, 60, .14); }
+html[data-xmas="day"] .row > [class*="col"]:nth-child(4n+2) > .card.border-top-primary { --ny-tint: rgba(46, 197, 81, .14); }
+html[data-xmas="day"] .row > [class*="col"]:nth-child(4n+3) > .card.border-top-primary { --ny-tint: rgba(124, 77, 255, .13); }
+html[data-xmas="day"] .row > [class*="col"]:nth-child(4n+4) > .card.border-top-primary { --ny-tint: rgba(255, 159, 28, .16); }
+
+html[data-xmas="day"] .dashboard-content .card .card-body h5.text-muted {
+    color: var(--ny-ink) !important;
+    font-weight: 600;
+}
+
+html[data-xmas="day"] .metric-value h1 {
+    color: var(--ny-ink);
+    font-weight: 700;
+}
+
+/* Stat card with an icon bubble (ny-stat markup on the dashboards). */
+.ny-stat .card-body {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    z-index: 1;
+}
+
+.ny-stat-icon {
+    flex: 0 0 56px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    background: #fdecee;
+    color: var(--ny-red);
+}
+
+.ny-stat-icon.is-green { background: #e5f8ea; color: #22a447; }
+.ny-stat-icon.is-purple { background: #efe9ff; color: #6a3fe0; }
+.ny-stat-icon.is-orange { background: #fff1e0; color: #f08a00; }
+.ny-stat-icon.is-blue { background: #e7f1ff; color: #2a73e8; }
+
+.ny-stat-icon.is-solid { background: linear-gradient(135deg, #ff6b74, var(--ny-red)); color: #fff; }
+.ny-stat-icon.is-solid.is-green { background: linear-gradient(135deg, #43d36a, #1fa043); }
+
+.ny-stat .card-body h5 {
+    margin-bottom: 4px;
+}
+
+.ny-stat-body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* Date ranges next to the revenue titles. */
+html[data-xmas="day"] small.alert-warning {
+    background: #e9f8ee;
+    color: #1f7a3c;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* -------------------------------- Buttons -------------------------------- */
+
+html[data-xmas="day"] .btn {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
 html[data-xmas="day"] .btn-primary {
-    background-color: var(--xmas-pine);
-    border-color: var(--xmas-pine);
+    color: #fff;
+    background: linear-gradient(180deg, var(--ny-red-bright), var(--ny-red));
+    border-color: var(--ny-red);
+    box-shadow: 0 4px 12px rgba(215, 31, 43, .28);
 }
 
 html[data-xmas="day"] .btn-primary:hover,
 html[data-xmas="day"] .btn-primary:focus,
 html[data-xmas="day"] .btn-primary:not(:disabled):not(.disabled):active {
-    background-color: var(--xmas-pine-dark);
-    border-color: var(--xmas-pine-dark);
+    color: #fff;
+    background: var(--ny-red-dark);
+    border-color: var(--ny-red-dark);
 }
 
 html[data-xmas="day"] .btn-primary:focus {
-    box-shadow: 0 0 0 .2rem rgba(31, 107, 72, .35);
+    box-shadow: 0 0 0 .2rem rgba(215, 31, 43, .3);
 }
 
-/* ------------------------- Login / password screens ---------------------- */
+html[data-xmas="day"] .btn-outline-primary {
+    color: var(--ny-red);
+    border-color: var(--ny-red);
+}
+
+html[data-xmas="day"] .btn-outline-primary:hover,
+html[data-xmas="day"] .btn-outline-primary:not(:disabled):not(.disabled):active {
+    color: #fff;
+    background-color: var(--ny-red);
+    border-color: var(--ny-red);
+}
+
+html[data-xmas="day"] .btn-outline-secondary {
+    color: var(--ny-ink);
+    background: #fff;
+    border-color: rgba(215, 31, 43, .45);
+}
+
+html[data-xmas="day"] .btn-outline-secondary:hover {
+    color: var(--ny-red-dark);
+    background: #fff4f4;
+    border-color: var(--ny-red);
+}
+
+html[data-xmas="day"] .btn i {
+    margin-right: 6px;
+}
+
+/* ------------------------- Tables, forms, misc --------------------------- */
+
+html[data-xmas="day"] .dashboard-content .table thead.table-info th,
+html[data-xmas="day"] .dashboard-content .table thead.table-info,
+html[data-xmas="day"] .dashboard-content .table-info > th {
+    background-color: #fdecee;
+    color: var(--ny-red-dark);
+}
+
+html[data-xmas="day"] .dashboard-content .table thead.bg-light th,
+html[data-xmas="day"] .dashboard-content .table thead.bg-light {
+    background-color: #fff6f6 !important;
+    color: var(--ny-ink);
+}
+
+html[data-xmas="day"] .form-control:focus,
+html[data-xmas="day"] .custom-select:focus {
+    border-color: rgba(215, 31, 43, .55);
+    box-shadow: 0 0 0 .2rem rgba(215, 31, 43, .15);
+}
+
+html[data-xmas="day"] .page-item.active .page-link {
+    background-color: var(--ny-red);
+    border-color: var(--ny-red);
+}
+
+html[data-xmas="day"] .page-link {
+    color: var(--ny-red);
+}
+
+html[data-xmas="day"] .nav-tabs .nav-link.active,
+html[data-xmas="day"] .nav-pills .nav-link.active {
+    color: #fff;
+    background-color: var(--ny-red);
+    border-color: var(--ny-red);
+}
+
+html[data-xmas="day"] a.text-primary,
+html[data-xmas="day"] .text-primary {
+    color: var(--ny-red) !important;
+}
+
+/* ------------------------------- Footer ---------------------------------- */
+
+.pb-footer {
+    margin-left: 264px;
+    padding: 16px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+    color: #6c7080;
+    border-top: 1px solid #ececf3;
+    background: #fff;
+}
+
+.pb-footer-tagline {
+    font-style: italic;
+}
+
+html[data-xmas="day"] .pb-footer {
+    color: #fff;
+    border-top: 0;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='60'%3E%3Cg stroke='%23fff' stroke-width='1.2' opacity='.35' stroke-linecap='round'%3E%3Cpath d='M40 18v20M30 28h20M33 21l14 14M47 21L33 35'/%3E%3Cpath d='M160 24v14M153 31h14M155 26l10 10M165 26l-10 10'/%3E%3C/g%3E%3C/svg%3E") center / 220px 60px repeat-x,
+        linear-gradient(90deg, var(--ny-wine) 0%, var(--ny-red-dark) 40%, var(--ny-red) 100%);
+}
+
+html[data-xmas="day"] .pb-footer-tagline {
+    font-family: var(--ny-script);
+    font-style: normal;
+    font-size: 22px;
+}
+
+html[data-xmas="day"] .pb-footer-tagline i {
+    color: #ffd1d4;
+}
+
+@media only screen and (max-width: 575.98px) {
+    .ny-stat-icon {
+        flex-basis: 46px;
+        width: 46px;
+        height: 46px;
+        font-size: 19px;
+    }
+
+    .ny-stat .card-body {
+        gap: 12px;
+    }
+
+    html[data-xmas="day"] .pb-footer-tagline {
+        font-size: 19px;
+    }
+}
+
+@media only screen and (max-width: 991.98px) {
+    .pb-footer {
+        margin-left: 0;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+/* ======================= New Year hero banner ============================ */
+
+.ny-hero {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    min-height: 150px;
+    margin-bottom: 24px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: var(--ny-card-shadow);
+}
+
+.ny-hero-text {
+    flex: 1 1 40%;
+    padding: 28px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 1;
+}
+
+.ny-hero-text h2 {
+    margin: 0 0 6px;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ny-ink);
+    border-left: 5px solid var(--ny-red);
+    padding-left: 12px;
+    line-height: 1.2;
+}
+
+.ny-hero-text p {
+    margin: 0;
+    padding-left: 17px;
+    font-size: 15px;
+    color: var(--ny-muted);
+}
+
+.ny-hero-text .btn {
+    align-self: flex-start;
+    margin: 14px 0 0 17px;
+}
+
+.ny-hero-art {
+    flex: 1 1 60%;
+    position: relative;
+    min-height: 150px;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='-80 -80 160 160'%3E%3Cg stroke='%23ffd36b' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M0-18V-62M0 18V62M-18 0H-62M18 0H62M13-13L44-44M-13 13L-44 44M13 13L44 44M-13-13L-44-44' /%3E%3C/g%3E%3Cg stroke='%23ff7a8a' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M7-24L17-56M-7 24L-17 56M24 7L56 17M-24-7L-56-17M24-7L56-17M-24 7L-56 17M7 24L17 56M-7-24L-17-56'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='0' cy='-66' r='2'/%3E%3Ccircle cx='0' cy='66' r='2'/%3E%3Ccircle cx='66' cy='0' r='2'/%3E%3Ccircle cx='-66' cy='0' r='2'/%3E%3Ccircle cx='47' cy='-47' r='2'/%3E%3Ccircle cx='-47' cy='47' r='2'/%3E%3Ccircle cx='47' cy='47' r='2'/%3E%3Ccircle cx='-47' cy='-47' r='2'/%3E%3C/g%3E%3C/svg%3E") right 9% top 6px / 130px no-repeat,
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='-80 -80 160 160'%3E%3Cg stroke='%23ff5c6c' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M0-16V-58M0 16V58M-16 0H-58M16 0H58M11-11L41-41M-11 11L-41 41M11 11L41 41M-11-11L-41-41'/%3E%3C/g%3E%3Cg fill='%23ffe9a8'%3E%3Ccircle cx='0' cy='-62' r='2'/%3E%3Ccircle cx='0' cy='62' r='2'/%3E%3Ccircle cx='62' cy='0' r='2'/%3E%3Ccircle cx='-62' cy='0' r='2'/%3E%3C/g%3E%3C/svg%3E") right 26% top -10px / 100px no-repeat,
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='40' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40 L0 30 L7 20 L14 30 L22 24 L30 30 L35 8 L40 30 L45 16 L50 30 L55 8 L60 30 L66 24 L72 30 L77 12 L82 30 L90 24 L98 30 L104 24 L110 30 L118 24 L126 30 L131 20 L136 30 L141 8 L146 30 L154 24 L162 30 L168 24 L174 30 L180 16 L186 30 L194 20 L202 30 L207 8 L212 30 L219 8 L226 30 L232 24 L238 30 L244 16 L250 30 L255 8 L260 30 L265 8 L270 30 L275 8 L280 30 L286 12 L292 30 L300 16 L308 30 L316 8 L324 30 L332 16 L340 30 L347 20 L354 30 L360 20 L366 30 L371 8 L376 30 L383 8 L390 30 L398 16 L406 30 L414 16 L422 30 L427 24 L432 30 L440 20 L448 30 L455 20 L462 30 L470 12 L478 30 L483 24 L488 30 L495 16 L502 30 L509 8 L516 30 L524 8 L532 30 L540 24 L548 30 L553 16 L558 30 L566 24 L574 30 L579 16 L584 30 L592 16 L600 30 L608 16 L616 30 L621 12 L626 30 L633 20 L640 30 L645 12 L650 30 L655 20 L660 30 L667 20 L674 30 L680 12 L686 30 L694 12 L702 30 L707 20 L712 30 L720 12 L728 30 L735 20 L742 30 L750 8 L758 30 L765 12 L772 30 L779 12 L786 30 L792 20 L798 30 L803 20 L808 30 L814 20 L820 30 L826 24 L832 30 L840 8 L848 30 L854 16 L860 30 L867 24 L874 30 L880 12 L886 30 L893 8 L900 30 L907 20 L914 30 L919 12 L924 30 L932 12 L940 30 L948 12 L956 30 L961 12 L966 30 L974 24 L982 30 L988 24 L994 30 L1000 12 L1006 30 L1012 24 L1018 30 L1025 8 L1032 30 L1037 24 L1042 30 L1047 8 L1052 30 L1058 8 L1064 30 L1069 16 L1074 30 L1079 24 L1084 30 L1090 8 L1096 30 L1104 20 L1112 30 L1119 16 L1126 30 L1133 12 L1140 30 L1145 24 L1150 30 L1158 12 L1166 30 L1174 12 L1182 30 L1189 24 L1196 30 L1202 24 L1200 30 L1200 40Z' fill='%23123a2a' opacity='.9'/%3E%3C/svg%3E") left bottom / 100% 40px no-repeat,
+        radial-gradient(circle at 18% 30%, rgba(255, 210, 120, .45), transparent 40%),
+        linear-gradient(110deg, #f6e9e1 0%, #c98f9c 22%, #5b3a72 48%, #2a2457 72%, #1a1a3d 100%);
+}
+
+/* Christmas tree on the left of the art. */
+.ny-hero-art::before {
+    content: "";
+    position: absolute;
+    left: 4%;
+    bottom: 0;
+    width: 120px;
+    height: 150px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 150'%3E%3Crect x='53' y='128' width='14' height='22' fill='%235b3a1e'/%3E%3Cpath d='M60 18L92 64H76L104 100H84L114 132H6L36 100H16L44 64H28z' fill='%231f6b3a'/%3E%3Cpath d='M60 18L92 64H76L104 100H84L114 132H60z' fill='%23185a30'/%3E%3Cpath d='M30 70 Q60 84 92 66 M22 106 Q60 122 100 102' stroke='%23f5c04a' stroke-width='2' fill='none'/%3E%3Cg%3E%3Ccircle cx='50' cy='58' r='4' fill='%23e8333c'/%3E%3Ccircle cx='72' cy='80' r='4' fill='%23f5c04a'/%3E%3Ccircle cx='40' cy='92' r='4.5' fill='%23e8333c'/%3E%3Ccircle cx='82' cy='112' r='4.5' fill='%23e8333c'/%3E%3Ccircle cx='54' cy='120' r='4' fill='%23f5c04a'/%3E%3Ccircle cx='28' cy='124' r='4' fill='%23f5c04a'/%3E%3Ccircle cx='66' cy='44' r='3.5' fill='%23f5c04a'/%3E%3C/g%3E%3Cg fill='%23fff6c8'%3E%3Ccircle cx='60' cy='70' r='1.8'/%3E%3Ccircle cx='86' cy='92' r='1.8'/%3E%3Ccircle cx='34' cy='112' r='1.8'/%3E%3Ccircle cx='96' cy='126' r='1.8'/%3E%3C/g%3E%3Cpath d='M60 2l4.5 9.5 10.5 1.2-7.8 7 2.2 10.3L60 24.8 50.6 30l2.2-10.3-7.8-7 10.5-1.2z' fill='%23ffd34d'/%3E%3C/svg%3E") center bottom / contain no-repeat;
+    filter: drop-shadow(0 0 14px rgba(255, 214, 120, .45));
+}
+
+.ny-hero-greeting {
+    position: absolute;
+    left: 30%;
+    right: 4%;
+    top: 50%;
+    transform: translateY(-50%);
+    text-align: center;
+    color: #fff;
+}
+
+.ny-hero-greeting .ny-script {
+    display: block;
+    font-family: var(--ny-script);
+    line-height: .95;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+}
+
+.ny-hero-greeting .ny-script-1 {
+    font-size: 40px;
+    color: #ff5966;
+}
+
+.ny-hero-greeting .ny-script-2 {
+    font-size: 52px;
+    color: #fff;
+}
+
+.ny-hero-greeting small {
+    display: block;
+    margin-top: 6px;
+    font-size: 14px;
+    font-style: italic;
+    color: rgba(255, 255, 255, .9);
+}
+
+@media only screen and (max-width: 991.98px) {
+    .ny-hero {
+        flex-direction: column;
+    }
+
+    .ny-hero-text {
+        padding: 20px;
+    }
+
+    .ny-hero-art {
+        min-height: 140px;
+    }
+
+    .ny-hero-greeting {
+        left: 34%;
+    }
+
+    .ny-hero-art::before {
+        width: 96px;
+        height: 120px;
+    }
+
+    .ny-hero-text h2 {
+        font-size: 21px;
+    }
+
+    .ny-hero-text p {
+        font-size: 14px;
+    }
+
+    .ny-hero-greeting .ny-script-1 { font-size: 30px; }
+    .ny-hero-greeting .ny-script-2 { font-size: 38px; }
+}
+
+/* The shop dashboard's own banner gets the same look. */
+html[data-xmas="day"] .bakery-welcome-banner {
+    background:
+        radial-gradient(circle at 85% 30%, rgba(255, 210, 120, .35), transparent 35%),
+        linear-gradient(110deg, var(--ny-red-dark) 0%, var(--ny-red) 50%, #5b3a72 100%);
+}
+
+/* ====================== Login / password screens ========================= */
 
 html[data-xmas="night"] {
-    --rep-primary: var(--xmas-red);
-    --rep-primary-dark: var(--xmas-red-dark);
-    --rep-accent: var(--xmas-gold);
+    --rep-primary: var(--ny-red);
+    --rep-primary-dark: var(--ny-red-dark);
+    --rep-accent: var(--ny-gold);
 }
 
 html[data-xmas="night"] body {
-    background: linear-gradient(180deg, #0b1d33 0%, #1c4460 100%);
+    background:
+        radial-gradient(circle at 20% 20%, rgba(245, 192, 74, .25), transparent 35%),
+        radial-gradient(circle at 80% 15%, rgba(255, 90, 110, .25), transparent 30%),
+        linear-gradient(180deg, var(--ny-wine-deep) 0%, var(--ny-red-dark) 100%);
 }
 
 html[data-xmas="night"] .btn-login {
-    background: var(--xmas-pine);
+    background: var(--ny-red);
 }
 
 html[data-xmas="night"] .btn-login:hover:not(:disabled) {
-    background: var(--xmas-pine-dark);
-    box-shadow: 0 10px 20px rgba(23, 83, 56, .3);
+    background: var(--ny-red-dark);
+    box-shadow: 0 10px 20px rgba(158, 15, 27, .3);
 }
 
 html[data-xmas="night"] .login-shell .form-control:focus {
-    border-color: var(--xmas-pine);
-    box-shadow: 0 0 0 3px rgba(31, 107, 72, .18);
+    border-color: var(--ny-red);
+    box-shadow: 0 0 0 3px rgba(215, 31, 43, .18);
 }
 
 /* -------------------------------- Comfort -------------------------------- */
 
-@media (prefers-reduced-motion: reduce) {
-    html[data-xmas] .dashboard-header .navbar::before,
-    html[data-xmas] .dashboard-header .navbar::after {
-        animation: none;
-    }
-}
-
 @media print {
     .xmas-snow,
-    html[data-xmas] .dashboard-header .navbar::before,
-    html[data-xmas] .dashboard-header .navbar::after {
-        display: none;
+    .pb-footer,
+    .ny-hero-art {
+        display: none !important;
     }
 
     html[data-xmas="day"] body {

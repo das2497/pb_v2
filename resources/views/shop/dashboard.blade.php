@@ -9,32 +9,9 @@
                 <!-- ============================================================== -->
                 <!-- pageheader  -->
                 <!-- ============================================================== -->
-                <div class="row">
-                    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
-                        <div class="page-header">
-                            <h2 class="pageheader-title"> Dashboard </h2>
-                            <div class="page-breadcrumb">
-                                <nav aria-label="breadcrumb">
-                                    <ol class="breadcrumb">
-                                        <li class="breadcrumb-item"><a href="#" class="breadcrumb-link">Dashboard</a></li>
-                                    </ol>
-                                </nav>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- ============================================================== -->
-                <!-- end pageheader  -->
-                <!-- ============================================================== -->
                 <div class="ecommerce-widget">
 
-                    <div class="bakery-welcome-banner">
-                        <div>
-                            <h2>Welcome back, {{ Auth::user()->name }}</h2>
-                            <p>Here's how your bakery orders are doing today.</p>
-                        </div>
-                        <a href="/shop/create-order" class="btn btn-light btn-sm"><i class="fa fa-cart-plus"></i> Create Order</a>
-                    </div>
+                    @include('partials.new-year-hero', ['title' => 'Welcome back, ' . Auth::user()->name, 'subtitle' => 'Here\'s how your bakery orders are doing today.', 'actionUrl' => '/shop/create-order', 'actionLabel' => 'Create Order', 'actionIcon' => 'fa fa-cart-plus'])
 
                     <div class="row">
                         <!-- ============================================================== -->
@@ -340,8 +317,8 @@
                     datasets: [{
                         label: 'Orders Amount (Rs)',
                         data: amounts,
-                        backgroundColor: 'rgba(224, 123, 26, 0.25)',
-                        borderColor: 'rgba(224, 123, 26, 1)',
+                        backgroundColor: 'rgba(232, 51, 60, 0.25)',
+                        borderColor: 'rgba(215, 31, 43, 1)',
                         borderWidth: 1
                     }]
                 },
@@ -358,8 +335,8 @@
                     datasets: [{
                         label: 'Revenue (Rs)',
                         data: amounts30,
-                        backgroundColor: 'rgba(107, 66, 38, 0.2)',
-                        borderColor: 'rgba(107, 66, 38, 1)',
+                        backgroundColor: 'rgba(245, 192, 74, 0.3)',
+                        borderColor: 'rgba(217, 154, 28, 1)',
                         borderWidth: 1
                     }]
                 },
@@ -367,8 +344,8 @@
             }));
 
             const bakeryPalette = [
-                '#e07b1a', '#6b4226', '#d4a017', '#6a994e', '#c1443c',
-                '#8a5a37', '#f2c14e', '#a1876b', '#4a2c17', '#e3a857'
+                '#d71f2b', '#f5c04a', '#9e0f1b', '#2e9e5b', '#ff6b74',
+                '#6d0812', '#ffd56b', '#7c4dff', '#1d2140', '#f08a00'
             ];
 
             const categoryQtys = d.bestSellingCategories.map(c => c.total_quantity_sold);

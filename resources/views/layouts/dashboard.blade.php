@@ -10,7 +10,8 @@
     <!-- Bootstrap CSS -->
     @vite(['resources/css/vendor/base-1.css'])
     <link rel="stylesheet" href="{{ asset('assets/vendor/fonts/circular-std/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/libs/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/libs/css/style.css') }}?v={{ filemtime(public_path('assets/libs/css/style.css')) }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/pb-layout.css') }}?v={{ filemtime(public_path('assets/css/pb-layout.css')) }}">
     <link rel="stylesheet" href="{{ asset('assets/vendor/fonts/fontawesome/css/fontawesome-all.css') }}">
     @vite(['resources/css/vendor/base-2.css'])
     <link rel="stylesheet" href="{{ asset('assets/vendor/fonts/material-design-iconic-font/css/materialdesignicons.min.css') }}">
@@ -36,6 +37,11 @@
     <!-- content -->
     @yield('content')
     <!-- /content -->
+
+    <footer class="pb-footer">
+        <span>&copy; {{ now()->year }} Peoples Bakers. All rights reserved.</span>
+        <span class="pb-footer-tagline">Together for a Sweeter Tomorrow&hellip; <i class="far fa-heart"></i></span>
+    </footer>
 
     <!-- jQuery 3.3.1 -->
     <script src="{{ \Illuminate\Support\Facades\Vite::asset('resources/vendor-src/jquery-3.3.1.min.js') }}"></script>

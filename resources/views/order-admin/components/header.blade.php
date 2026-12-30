@@ -11,10 +11,10 @@
     <div id="preloader">
         <div class="loading-container">
             <svg class="loader" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 340">
-                <circle cx="170" cy="170" r="160" stroke="#E2007C" />
-                <circle cx="170" cy="170" r="135" stroke="#404041" />
-                <circle cx="170" cy="170" r="110" stroke="#E2007C" />
-                <circle cx="170" cy="170" r="85" stroke="#404041" />
+                <circle cx="170" cy="170" r="160" stroke="#d71f2b" />
+                <circle cx="170" cy="170" r="135" stroke="#f5c04a" />
+                <circle cx="170" cy="170" r="110" stroke="#d71f2b" />
+                <circle cx="170" cy="170" r="85" stroke="#f5c04a" />
             </svg>
         </div>
     </div>
@@ -34,10 +34,10 @@
                     <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5" />
                 </svg>
             </button>
-            <a class="navbar-brand" href="/order-admin/dashboard"><img src="../assets/images/logo.png" width="32" alt=""> {{Auth::user()->name}}</a>
+            @include('partials.header-brand', ['href' => '/order-admin/dashboard', 'area' => 'Order Admin'])
             <ul class="navbar-nav ml-auto navbar-right-top flex-row">
                 <li class="nav-item dropdown nav-user">
-                    <a class="nav-link nav-user-img" href="#" id="navbarDropdownMenuLink2" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><img src="../assets/images/logo.png" alt="" class="user-avatar-md rounded-circle"></a>
+                    <a class="nav-link nav-user-img" href="#" id="navbarDropdownMenuLink2" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><img src="../assets/images/logo.png" alt="" class="user-avatar-md rounded-circle"><span class="pb-user-name d-none d-sm-inline">{{ explode(' ', auth()->user()->name)[0] }}</span><i class="fas fa-chevron-down pb-user-caret d-none d-sm-inline"></i></a>
                     <div class="dropdown-menu dropdown-menu-right nav-user-dropdown" aria-labelledby="navbarDropdownMenuLink2">
                         <div class="nav-user-info">
                             <h5 class="mb-0 text-white nav-user-name">{{auth()->user()->name}}</h5>

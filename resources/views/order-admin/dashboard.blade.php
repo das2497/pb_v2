@@ -13,30 +13,13 @@
                 <!-- ============================================================== -->
                 <!-- pageheader  -->
                 <!-- ============================================================== -->
-                <div class="row">
-                    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
-                        <div class="page-header">
-                            <h2 class="pageheader-title"> {{Auth::user()->name}} Dashboard </h2>
-                            <div class="page-breadcrumb">
-                                <nav aria-label="breadcrumb">
-                                    <ol class="breadcrumb">
-                                        <li class="breadcrumb-item"><a href="#" class="breadcrumb-link">Dashboard</a>
-                                        </li>
-                                    </ol>
-                                </nav>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- ============================================================== -->
-                <!-- end pageheader  -->
-                <!-- ============================================================== -->
+                @include('partials.new-year-hero', ['title' => 'Order Admin Dashboard', 'subtitle' => "Welcome back, " . Auth::user()->name . "! Here's your business overview."])
                 <div class="ecommerce-widget">
 
                     @if (Auth::user()->role === 'o_admin' && Auth::user()->email === 'adminkusaldilshan@gmail.com')
                         <div class="row mb-2 g-2">
                             <div class="col-12 col-lg-3 d-grid">
-                                <a href="/order-admin/processing-transfer" id="refresh" class="btn btn-danger mb-2 w-100">Processing to
+                                <a href="/order-admin/processing-transfer" id="refresh" class="btn btn-danger mb-2 w-100"><i class="fas fa-exchange-alt"></i>Processing to
                                     Completed</a> <!-- Added w-100 -->
                             </div>
                         </div>
@@ -70,34 +53,34 @@
                                         <div class="row">
                                             <div class="col-12 col-lg-3 d-grid">
                                                 <a href="{{route('morning-summary')}}" id="refresh"
-                                                    class="btn btn-primary mb-2 w-100">Refresh Morning Summary</a>
+                                                    class="btn btn-primary mb-2 w-100"><i class="fas fa-sync-alt"></i>Refresh Morning Summary</a>
                                                 <!-- Added w-100 -->
                                             </div>
                                             <div class="col-12 col-lg-3 d-grid">
                                                 <a href="{{route('evening-summary')}}" id="refresh"
-                                                    class="btn btn-primary mb-2 w-100">Refresh Evening Summary</a>
+                                                    class="btn btn-primary mb-2 w-100"><i class="fas fa-moon"></i>Refresh Evening Summary</a>
                                                 <!-- Added w-100 -->
                                             </div>
                                             <div class="col-12 col-lg-3 d-grid">
                                                 <a href="{{route('morning-shop-report')}}" id="refresh"
-                                                    class="btn btn-primary mb-2 w-100">Refresh Morning Shop Report</a>
+                                                    class="btn btn-primary mb-2 w-100"><i class="fas fa-chart-bar"></i>Refresh Morning Shop Report</a>
                                                 <!-- Added w-100 -->
                                             </div>
                                             <div class="col-12 col-lg-3 d-grid">
                                                 <a href="{{route('evening-shop-report')}}" id="refresh"
-                                                    class="btn btn-primary mb-2 w-100">Refresh Evening Shop Report</a>
+                                                    class="btn btn-primary mb-2 w-100"><i class="fas fa-chart-bar"></i>Refresh Evening Shop Report</a>
                                                 <!-- Added w-100 -->
                                             </div>
                                             {{-- One refresh button per order time added in order_times --}}
                                             @foreach (\App\Services\GoogleSheetSettings::orderTimesWithOwnSheet() as $sheetTime)
                                             <div class="col-12 col-lg-3 d-grid">
                                                 <a href="{{ route('shop-report-time-sheet', $sheetTime) }}"
-                                                    class="btn btn-primary mb-2 w-100">Refresh {{ $sheetTime->name }} Shop Report</a>
+                                                    class="btn btn-primary mb-2 w-100"><i class="fas fa-clock"></i>Refresh {{ $sheetTime->name }} Shop Report</a>
                                             </div>
                                             @endforeach
                                             <div class="col-12 col-lg-3 d-grid">
                                                 <a href="{{route('order-admin.google-sheets')}}"
-                                                    class="btn btn-outline-secondary mb-2 w-100">Google Sheets Setup</a>
+                                                    class="btn btn-outline-secondary mb-2 w-100"><i class="fab fa-google"></i>Google Sheets Setup</a>
                                             </div>
                                         </div>
                                     </div>
@@ -113,12 +96,14 @@
                         <!-- sales  -->
                         <!-- ============================================================== -->
                         <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 col-12">
-                            <div class="card border-3 border-top border-top-primary">
+                            <div class="card border-3 border-top border-top-primary ny-stat">
                                 <div class="card-body">
-                                    <h5 class="text-muted">Pending Orders Count</h5>
+                                    <div class="ny-stat-icon "><i class="fas fa-shopping-basket"></i></div>
+                                    <div class="ny-stat-body"><h5 class="text-muted">Pending Orders Count</h5>
                                     <div class="metric-value d-inline-block">
                                         <h1 class="mb-1" id="pending_orders_count">
                                         </h1>
+                                    </div>
                                     </div>
                                 </div>
                             </div>
@@ -130,12 +115,14 @@
                         <!-- new customer  -->
                         <!-- ============================================================== -->
                         <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 col-12">
-                            <div class="card border-3 border-top border-top-primary">
+                            <div class="card border-3 border-top border-top-primary ny-stat">
                                 <div class="card-body">
-                                    <h5 class="text-muted">Processing Orders Count</h5>
+                                    <div class="ny-stat-icon is-solid is-green"><i class="fas fa-check"></i></div>
+                                    <div class="ny-stat-body"><h5 class="text-muted">Processing Orders Count</h5>
                                     <div class="metric-value d-inline-block">
                                         <h1 class="mb-1" id="processing_orders_count">
                                         </h1>
+                                    </div>
                                     </div>
                                 </div>
                             </div>
@@ -147,12 +134,14 @@
                         <!-- visitor  -->
                         <!-- ============================================================== -->
                         <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 col-12">
-                            <div class="card border-3 border-top border-top-primary">
+                            <div class="card border-3 border-top border-top-primary ny-stat">
                                 <div class="card-body">
-                                    <h5 class="text-muted">Total Completed Orders Count</h5>
+                                    <div class="ny-stat-icon is-purple"><i class="fas fa-flag-checkered"></i></div>
+                                    <div class="ny-stat-body"><h5 class="text-muted">Total Completed Orders Count</h5>
                                     <div class="metric-value d-inline-block">
                                         <h1 class="mb-1" id="complete_orders_count">
                                         </h1>
+                                    </div>
                                     </div>
                                 </div>
                             </div>
@@ -164,12 +153,14 @@
                         <!-- total orders  -->
                         <!-- ============================================================== -->
                         <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 col-12">
-                            <div class="card border-3 border-top border-top-primary">
+                            <div class="card border-3 border-top border-top-primary ny-stat">
                                 <div class="card-body">
-                                    <h5 class="text-muted">Under Review Orders Count</h5>
+                                    <div class="ny-stat-icon is-orange"><i class="fas fa-history"></i></div>
+                                    <div class="ny-stat-body"><h5 class="text-muted">Under Review Orders Count</h5>
                                     <div class="metric-value d-inline-block">
                                         <h1 class="mb-1" id="under_review_orders_count">
                                         </h1>
+                                    </div>
                                     </div>
                                 </div>
                             </div>
@@ -182,11 +173,13 @@
                     @if (Auth::user()->role != 'view')
                         <div class="row">
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 col-12">
-                                <div class="card">
+                                <div class="card ny-stat">
                                     <div class="card-body">
-                                        <h5 class="text-muted">Today Total Revenue</h5>
+                                        <div class="ny-stat-icon is-blue"><i class="fas fa-money-bill-alt"></i></div>
+                                        <div class="ny-stat-body"><h5 class="text-muted">Today Total Revenue</h5>
                                         <div class="metric-value d-inline-block">
-                                            <h1 class="mb-1" id="today_total_revenue" </h1>
+                                            <h1 class="mb-1" id="today_total_revenue"></h1>
+                                        </div>
                                         </div>
                                         <div class="metric-label d-inline-block float-right font-weight-bold">
 
@@ -195,14 +188,16 @@
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 col-12">
-                                <div class="card">
+                                <div class="card ny-stat">
                                     <div class="card-body">
-                                        <h5 class="text-muted">This week Total Revenue <small class="alert-warning p-1"
+                                        <div class="ny-stat-icon is-green"><i class="fas fa-chart-line"></i></div>
+                                        <div class="ny-stat-body"><h5 class="text-muted">This week Total Revenue <small class="alert-warning p-1"
                                                 id="weeks_gap">
                                             </small></h5>
                                         <div class="metric-value d-inline-block">
                                             <h1 class="mb-1" id="last7Days_total_revenue">
                                             </h1>
+                                        </div>
                                         </div>
                                         <div class="metric-label d-inline-block float-right text-success font-weight-bold">
 
@@ -211,13 +206,15 @@
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 col-12">
-                                <div class="card">
+                                <div class="card ny-stat">
                                     <div class="card-body">
-                                        <h5 class="text-muted">This Month Total Revenue <small class="alert-warning p-1"
+                                        <div class="ny-stat-icon is-purple"><i class="fas fa-calendar-alt"></i></div>
+                                        <div class="ny-stat-body"><h5 class="text-muted">This Month Total Revenue <small class="alert-warning p-1"
                                                 id="month_gap"> </small></h5>
                                         <div class="metric-value d-inline-block">
                                             <h1 class="mb-1" id="lastMonth_total_revenue">
                                             </h1>
+                                        </div>
                                         </div>
                                         <div class="metric-label d-inline-block float-right text-primary font-weight-bold">
 
@@ -495,8 +492,8 @@
                             datasets: [{
                                 label: 'Orders Amount (Rs)',
                                 data: amounts,
-                                backgroundColor: 'rgba(75, 192, 192, 0.2)',
-                                borderColor: 'rgba(75, 192, 192, 1)',
+                                backgroundColor: 'rgba(232, 51, 60, 0.75)',
+                                borderColor: 'rgba(196, 20, 31, 1)',
                                 borderWidth: 1
                             }]
                         },
@@ -624,8 +621,8 @@
                             datasets: [{
                                 label: 'Revenue (Rs)',
                                 data: revenueData,
-                                backgroundColor: 'rgba(75, 192, 192, 0.2)',
-                                borderColor: 'rgba(75, 192, 192, 1)',
+                                backgroundColor: 'rgba(232, 51, 60, 0.75)',
+                                borderColor: 'rgba(196, 20, 31, 1)',
                                 borderWidth: 1
                             }]
                         },
@@ -677,8 +674,8 @@
                             datasets: [{
                                 label: 'Total Sales (Rs)',
                                 data: repDataAllTime,
-                                backgroundColor: 'rgba(75, 192, 192, 0.2)',
-                                borderColor: 'rgba(75, 192, 192, 1)',
+                                backgroundColor: 'rgba(232, 51, 60, 0.75)',
+                                borderColor: 'rgba(196, 20, 31, 1)',
                                 borderWidth: 1
                             }]
                         },
@@ -747,8 +744,8 @@
                             datasets: [{
                                 label: 'Total Sales (Rs)',
                                 data: repDataToday,
-                                backgroundColor: 'rgba(75, 192, 192, 0.2)',
-                                borderColor: 'rgba(75, 192, 192, 1)',
+                                backgroundColor: 'rgba(232, 51, 60, 0.75)',
+                                borderColor: 'rgba(196, 20, 31, 1)',
                                 borderWidth: 1
                             }]
                         },
@@ -819,8 +816,8 @@
                             datasets: [{
                                 label: 'Total Sales (Rs)',
                                 data: repData30Days,
-                                backgroundColor: 'rgba(75, 192, 192, 0.2)',
-                                borderColor: 'rgba(75, 192, 192, 1)',
+                                backgroundColor: 'rgba(232, 51, 60, 0.75)',
+                                borderColor: 'rgba(196, 20, 31, 1)',
                                 borderWidth: 1
                             }]
                         },

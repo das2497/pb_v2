@@ -1,0 +1,156 @@
+/* ==========================================================================
+   App-wide layout additions: top bar brand block + user chip, and small-screen
+   fixes. Own file (linked with a ?v= stamp from layouts/dashboard) so a cached
+   style.css can never hide it.
+   ========================================================================== */
+
+/* -----------------------
+Top bar brand block (partials/header-brand.blade.php) and user chip
+------------------------- */
+
+.dashboard-header .navbar-brand.pb-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px;
+    font-size: 18px;
+    text-transform: none;
+    line-height: 1.1;
+}
+
+.pb-brand-logo {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #fff;
+    padding: 3px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+}
+
+.pb-brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.pb-brand-text strong {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: .2px;
+}
+
+.pb-brand-text small {
+    font-size: 11px;
+    font-weight: 400;
+    font-style: italic;
+    opacity: .85;
+}
+
+.pb-area {
+    align-items: center;
+    gap: 8px;
+    padding-left: 22px;
+    margin-left: 4px;
+    border-left: 1px solid rgba(130, 132, 159, .35);
+    font-size: 17px;
+    font-weight: 600;
+    color: inherit;
+}
+
+.dashboard-header .nav-user-img {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 10px;
+}
+
+.pb-user-name {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.pb-user-caret {
+    font-size: 11px;
+    opacity: .85;
+}
+
+@media only screen and (max-width: 991.98px) {
+    .dashboard-header .navbar-brand.pb-brand {
+        padding: 8px 6px;
+        max-width: none;
+        gap: 8px;
+    }
+
+    .dashboard-header .navbar-brand .pb-brand-logo {
+        width: 32px;
+        height: 32px;
+    }
+
+    .pb-brand-text strong {
+        font-size: 15px;
+    }
+
+    .pb-brand-text small {
+        display: none;
+    }
+
+    .dashboard-header .navbar-right-top .nav-item .nav-link {
+        padding: 10px 12px;
+    }
+}
+
+
+/* -----------------------
+Small screens
+------------------------- */
+
+/* Charts: Chart.js sizes the canvas itself, but an empty or not-yet-drawn
+   canvas keeps its 300px default and would push the page sideways. */
+.dashboard-content .card-body canvas {
+    max-width: 100%;
+}
+
+@media only screen and (max-width: 575.98px) {
+    /* Not below 15px: Bootstrap rows pull out 15px on each side. */
+    .dashboard-content {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    /* Search box + "Add product" / "Go Back" rows: let the buttons drop to
+       their own line instead of pushing the page wider than the phone. */
+    .dashboard-content .input-group.flex-nowrap {
+        flex-wrap: wrap !important;
+        row-gap: 8px;
+    }
+
+    /* Search box + its "Search" button keep the first line to themselves. */
+    .dashboard-content .input-group.flex-nowrap > .form-control {
+        flex: 1 1 calc(100% - 90px);
+        min-width: 0;
+    }
+
+    .dashboard-content .input-group.flex-nowrap > a.btn {
+        flex: 1 1 auto;
+        margin-left: 0 !important;
+        margin-right: 8px;
+        border-radius: 8px !important;
+    }
+
+    .dashboard-content .input-group.flex-nowrap > a.btn:last-child {
+        margin-right: 0;
+    }
+
+    /* Big figures (revenue, counts) shrink to fit beside their icon. */
+    .dashboard-content .metric-value {
+        max-width: 100%;
+    }
+
+    .dashboard-content .metric-value h1 {
+        font-size: clamp(20px, 7vw, 28px);
+        overflow-wrap: anywhere;
+    }
+
+    .dashboard-content .card-header {
+        font-size: 16px;
+    }
+}

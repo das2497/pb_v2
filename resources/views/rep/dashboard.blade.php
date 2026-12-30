@@ -36,23 +36,7 @@
                 <!-- ============================================================== -->
                 <!-- pageheader  -->
                 <!-- ============================================================== -->
-                <div class="row">
-                    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
-                        <div class="page-header">
-                            <h2 class="pageheader-title"> Rep Dashboard </h2>
-                            <div class="page-breadcrumb">
-                                <nav aria-label="breadcrumb">
-                                    <ol class="breadcrumb">
-                                        <li class="breadcrumb-item"><a href="#" class="breadcrumb-link">Dashboard</a></li>
-                                    </ol>
-                                </nav>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- ============================================================== -->
-                <!-- end pageheader  -->
-                <!-- ============================================================== -->
+                @include('partials.new-year-hero', ['title' => 'Rep Dashboard', 'subtitle' => 'Welcome back, ' . Auth::user()->name . '! Here\'s how your shops are doing.'])
                 <div class="ecommerce-widget">
 
                     <div class="row">
@@ -60,11 +44,13 @@
                         <!-- sales  -->
                         <!-- ============================================================== -->
                         <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 col-12">
-                            <div class="card border-3 border-top border-top-primary">
+                            <div class="card border-3 border-top border-top-primary ny-stat">
                                 <div class="card-body">
-                                    <h5 class="text-muted">Pending Orders Count</h5>
+                                    <div class="ny-stat-icon "><i class="fas fa-shopping-basket"></i></div>
+                                    <div class="ny-stat-body"><h5 class="text-muted">Pending Orders Count</h5>
                                     <div class="metric-value d-inline-block">
                                         <h1 class="mb-1 rep-dash-skeleton" id="pending_orders_count">&nbsp;</h1>
+                                    </div>
                                     </div>
                                 </div>
                             </div>
@@ -76,11 +62,13 @@
                         <!-- new customer  -->
                         <!-- ============================================================== -->
                         <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 col-12">
-                            <div class="card border-3 border-top border-top-primary">
+                            <div class="card border-3 border-top border-top-primary ny-stat">
                                 <div class="card-body">
-                                    <h5 class="text-muted">Processing Orders Count</h5>
+                                    <div class="ny-stat-icon is-solid is-green"><i class="fas fa-check"></i></div>
+                                    <div class="ny-stat-body"><h5 class="text-muted">Processing Orders Count</h5>
                                     <div class="metric-value d-inline-block">
                                         <h1 class="mb-1 rep-dash-skeleton" id="processing_orders_count">&nbsp;</h1>
+                                    </div>
                                     </div>
                                 </div>
                             </div>
@@ -92,11 +80,13 @@
                         <!-- visitor  -->
                         <!-- ============================================================== -->
                         <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 col-12">
-                            <div class="card border-3 border-top border-top-primary">
+                            <div class="card border-3 border-top border-top-primary ny-stat">
                                 <div class="card-body">
-                                    <h5 class="text-muted">Total Completed Orders Count</h5>
+                                    <div class="ny-stat-icon is-purple"><i class="fas fa-flag-checkered"></i></div>
+                                    <div class="ny-stat-body"><h5 class="text-muted">Total Completed Orders Count</h5>
                                     <div class="metric-value d-inline-block">
                                         <h1 class="mb-1 rep-dash-skeleton" id="complete_orders_count">&nbsp;</h1>
+                                    </div>
                                     </div>
                                 </div>
                             </div>
@@ -108,11 +98,13 @@
                         <!-- total orders  -->
                         <!-- ============================================================== -->
                         <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 col-12">
-                            <div class="card border-3 border-top border-top-primary">
+                            <div class="card border-3 border-top border-top-primary ny-stat">
                                 <div class="card-body">
-                                    <h5 class="text-muted">Under Review Orders Count</h5>
+                                    <div class="ny-stat-icon is-orange"><i class="fas fa-history"></i></div>
+                                    <div class="ny-stat-body"><h5 class="text-muted">Under Review Orders Count</h5>
                                     <div class="metric-value d-inline-block">
                                         <h1 class="mb-1 rep-dash-skeleton" id="under_review_orders_count">&nbsp;</h1>
+                                    </div>
                                     </div>
                                 </div>
                             </div>
@@ -124,31 +116,37 @@
 
                     <div class="row">
                         <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 col-12">
-                            <div class="card">
+                            <div class="card ny-stat">
                                 <div class="card-body">
-                                    <h5 class="text-muted">Today estimated Total Revenue</h5>
+                                    <div class="ny-stat-icon is-blue"><i class="fas fa-money-bill-alt"></i></div>
+                                    <div class="ny-stat-body"><h5 class="text-muted">Today estimated Total Revenue</h5>
                                     <div class="metric-value d-inline-block">
                                         <h1 class="mb-1 rep-dash-skeleton" id="today_total_revenue">&nbsp;</h1>
                                     </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 col-12">
-                            <div class="card">
-                                <div class="card-body">
-                                    <h5 class="text-muted">This week estimated Total Revenue <small class="alert-warning p-1" id="weeks_gap"></small></h5>
-                                    <div class="metric-value d-inline-block">
-                                        <h1 class="mb-1 rep-dash-skeleton" id="thisWeek_total_revenue">&nbsp;</h1>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 col-12">
-                            <div class="card">
+                            <div class="card ny-stat">
                                 <div class="card-body">
-                                    <h5 class="text-muted">This Month estimated Total Revenue <small class="alert-warning p-1" id="month_gap"></small></h5>
+                                    <div class="ny-stat-icon is-green"><i class="fas fa-chart-line"></i></div>
+                                    <div class="ny-stat-body"><h5 class="text-muted">This week estimated Total Revenue <small class="alert-warning p-1" id="weeks_gap"></small></h5>
+                                    <div class="metric-value d-inline-block">
+                                        <h1 class="mb-1 rep-dash-skeleton" id="thisWeek_total_revenue">&nbsp;</h1>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 col-12">
+                            <div class="card ny-stat">
+                                <div class="card-body">
+                                    <div class="ny-stat-icon is-purple"><i class="fas fa-calendar-alt"></i></div>
+                                    <div class="ny-stat-body"><h5 class="text-muted">This Month estimated Total Revenue <small class="alert-warning p-1" id="month_gap"></small></h5>
                                     <div class="metric-value d-inline-block">
                                         <h1 class="mb-1 rep-dash-skeleton" id="lastMonth_total_revenue">&nbsp;</h1>
+                                    </div>
                                     </div>
                                 </div>
                             </div>
@@ -370,8 +368,8 @@
                     datasets: [{
                         label: 'Revenue (Rs)',
                         data: amounts,
-                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
-                        borderColor: 'rgba(75, 192, 192, 1)',
+                        backgroundColor: 'rgba(232, 51, 60, 0.75)',
+                        borderColor: 'rgba(196, 20, 31, 1)',
                         borderWidth: 1
                     }]
                 },
@@ -388,8 +386,8 @@
                     datasets: [{
                         label: 'Revenue (Rs)',
                         data: amounts30,
-                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
-                        borderColor: 'rgba(75, 192, 192, 1)',
+                        backgroundColor: 'rgba(232, 51, 60, 0.75)',
+                        borderColor: 'rgba(196, 20, 31, 1)',
                         borderWidth: 1
                     }]
                 },

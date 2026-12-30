@@ -7,7 +7,7 @@
                         Menu
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link {{ request()->is('shop/dashboard') ? 'active' : '' }}" href="/shop/dashboard"><i class="fa fa-fw fa-chart-pie"></i>Dashboard</a>
+                        <a class="nav-link {{ request()->is('shop/dashboard') ? 'active' : '' }}" href="/shop/dashboard"><i class="fas fa-fw fa-home"></i>Dashboard</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link {{ request()->is('shop/all-orders*') ? 'active' : '' }}" href="/shop/all-orders"><i class="fa fa-fw fa-list"></i>All Orders</a>

@@ -7,10 +7,10 @@
                     <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5" />
                 </svg>
             </button>
-            <a class="navbar-brand" href="/shop/dashboard"><img src="{{ asset('assets/images/logo.png') }}" width="32" alt=""> {{ substr(explode(' ', auth()->user()->name)[0], 0, 8) }}</a>
+            @include('partials.header-brand', ['href' => '/shop/dashboard', 'area' => 'Shop'])
             <ul class="navbar-nav ml-auto navbar-right-top flex-row">
                 <li class="nav-item dropdown nav-user">
-                    <a class="nav-link nav-user-img" href="#" id="navbarDropdownMenuLink2" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><img src="{{ asset('assets/images/logo.png') }}" alt="" class="user-avatar-md rounded-circle"></a>
+                    <a class="nav-link nav-user-img" href="#" id="navbarDropdownMenuLink2" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><img src="{{ asset('assets/images/logo.png') }}" alt="" class="user-avatar-md rounded-circle"><span class="pb-user-name d-none d-sm-inline">{{ explode(' ', auth()->user()->name)[0] }}</span><i class="fas fa-chevron-down pb-user-caret d-none d-sm-inline"></i></a>
                     <div class="dropdown-menu dropdown-menu-right nav-user-dropdown" aria-labelledby="navbarDropdownMenuLink2">
                         <div class="nav-user-info">
                             <h5 class="mb-0 text-white nav-user-name">{{ substr(explode(' ', auth()->user()->name)[0], 0, 8) }}</h5>
